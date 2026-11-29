@@ -3,408 +3,655 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-</head>
-<body>
 <title>Cauce Inteligencia Tributaria</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Cauce desarrolla TRAZA CO₂, la plataforma que mide el carbono de cada contribuyente y ayuda a cobrar completo el impuesto al carbono, con la ley vigente.">
+<meta name="description" content="Cauce desarrolla TRAZA CO₂, la plataforma que mide el carbono de cada contribuyente con datos oficiales para que el impuesto al carbono se cobre completo.">
+<meta name="theme-color" content="#050b14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: portada marina con las tres corrientes de la marca; secciones amplias que alternan claro y marino; el diagrama de la plataforma es el centro de la página */
+/* Dirección: cinematográfico oscuro. Un campo de partículas WebGL cuenta la historia con el scroll:
+   datos dispersos → un solo cauce → toneladas medidas → lo que se debe. El sitio es oscuro por diseño en ambos temas. */
 :root{
-  --bg:#f4f6f8; --surface:#ffffff; --ink:#0b1f33; --muted:#4a5f73; --line:#d9e1e8;
-  --steel:#2d5b85; --mist:#6a8fb4; --green:#1f9e7a; --green-ink:#14775b; --tint:#e6f4ef;
-  --band:#0b1f33; --band-2:#13304d; --band-3:#1a3d60; --band-ink:#f4f6f8; --band-muted:#b4c4d3; --band-line:#244566; --band-green:#3fbf9a;
-  --f-display:"Fira Sans","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
-  --f-mono:"Fira Mono",ui-monospace,Menlo,Consolas,monospace;
-  --wrap:1140px; --r:14px;
+  --bg:#050b14;--bg2:#08131f;--bg3:#0c1a2b;--card:rgba(18,36,58,.55);
+  --line:rgba(143,177,207,.14);--line2:rgba(143,177,207,.26);
+  --ink:#eef3f8;--ink2:#b3c4d4;--ink3:#7d95ad;
+  --green:#3fbf9a;--green2:#1f9e7a;--green-glow:rgba(63,191,154,.35);
+  --mist:#8fb1cf;--steel:#2d5b85;
+  --paper:#f2f5f8;--paper2:#e6ecf2;--paper-ink:#0b1f33;--paper-ink2:#3d5670;--paper-line:#d3dde7;--paper-green:#13795d;
+  --f-disp:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --f-body:Inter,"Helvetica Neue",Arial,sans-serif;
+  --f-serif:"Instrument Serif",Georgia,serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#071425; --surface:#0d2139; --ink:#eaf0f5; --muted:#a8bacb; --line:#1d3a59;
-  --steel:#8fb1cf; --mist:#6f97bd; --green:#3fbf9a; --green-ink:#4fd0aa; --tint:#0f2d33;
-  --band:#040d19; --band-2:#0b1f33; --band-3:#13304d; --band-line:#1d3a59; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#071425; --surface:#0d2139; --ink:#eaf0f5; --muted:#a8bacb; --line:#1d3a59;
-  --steel:#8fb1cf; --mist:#6f97bd; --green:#3fbf9a; --green-ink:#4fd0aa; --tint:#0f2d33;
-  --band:#040d19; --band-2:#0b1f33; --band-3:#13304d; --band-line:#1d3a59; color-scheme:dark}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--band)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050b14;--ink:#eef3f8}}
+:root[data-theme="dark"]{--bg:#050b14;--ink:#eef3f8}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,svg{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--band-green);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.022em}
-h2{font-size:clamp(1.9rem,1.3rem + 2.2vw,2.75rem);line-height:1.08;font-weight:700}
-h3{font-size:1.2rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--f-disp);font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:0}
-.kicker{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink)}
-.lede{font-size:1.15rem;color:var(--muted);max-width:58ch}
-section{padding-block:clamp(72px,9vw,120px)}
-.head{display:grid;gap:16px;margin-bottom:clamp(36px,5vw,56px);max-width:740px}
-.dark{background:var(--band);color:var(--band-ink)}
-.dark .kicker{color:var(--band-green)} .dark .lede{color:var(--band-muted)}
-.alt{background:var(--surface);border-block:1px solid var(--line)}
-.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--band-green);color:#062018;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none}
-.skip:focus{top:calc(env(safe-area-inset-top,0px) + 10px)}
-/* aparición al desplazarse: el contenido siempre es visible; solo se desliza un poco */
-.rv{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.pre{transform:translateY(18px)}
+em.s{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--green)}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+@media (min-width:720px){.wrap{width:min(1240px,100% - 80px)}}
+.kicker{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green);display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.h2{font-size:clamp(2.1rem,1.2rem + 3.4vw,4.2rem)}
+.lede{color:var(--ink2);font-size:clamp(1.05rem,.98rem + .3vw,1.22rem);max-width:58ch}
+.skip{position:absolute;left:-999px;top:8px;background:var(--green);color:#03140e;padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+section{position:relative}
+.sec{padding-block:clamp(96px,8rem + 4vw,180px)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:8px;font-family:var(--f-display);font-weight:600;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
-.btn.pri{background:var(--band-green);color:#062018}
-.btn.pri:hover{background:#5ad2ae}
-.btn.ghost{border-color:var(--band-line);color:var(--band-ink)}
-.btn.ghost:hover{border-color:var(--band-muted)}
-.btn svg{width:18px;height:18px}
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 1rem/1 var(--f-body);padding:16px 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .35s var(--ease),background .25s,border-color .25s,box-shadow .35s}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translate(3px,-3px)}
+.btn.pri{background:var(--green);color:#03140e;box-shadow:0 0 0 0 var(--green-glow)}
+.btn.pri:hover{box-shadow:0 10px 40px -8px var(--green-glow);transform:translateY(-1px)}
+.btn.ghost{border-color:var(--line2);color:var(--ink);background:rgba(8,19,31,.4);backdrop-filter:blur(8px)}
+.btn.ghost:hover{border-color:var(--mist)}
 
-/* barra */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,31,51,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--band-line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px}
-.brand svg{height:34px;width:auto;display:block}
-.nav{display:flex;gap:28px;align-items:center}
-.nav a{color:var(--band-muted);text-decoration:none;font-weight:600;font-size:.97rem}
-.nav a:hover,.nav a.on{color:var(--band-ink)}
-.nav .btn{min-height:42px;padding:0 18px;font-size:.92rem;color:#062018}
-.menu{display:none;position:relative}
-.menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--band-line);border-radius:8px;color:var(--band-ink);font-family:var(--f-display);font-weight:600}
-.menu summary::-webkit-details-marker{display:none}
-.menu summary i{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
-.menu nav{position:absolute;right:0;top:calc(100% + 8px);background:var(--band-2);border:1px solid var(--band-line);border-radius:12px;padding:8px;display:grid;min-width:230px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.menu nav a{color:var(--band-ink);text-decoration:none;padding:12px 14px;border-radius:8px;font-weight:500}
-.menu nav a:hover{background:var(--band)}
-@media (max-width:900px){.menu{display:block}.nav{display:none}}
+/* Lienzo WebGL */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .2s linear}
+.nogl #gl{display:none}
+.bgfall{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 60% at 70% 45%,rgba(63,191,154,.16),transparent 70%),radial-gradient(50% 50% at 20% 80%,rgba(45,91,133,.25),transparent 70%)}
+.hasgl .bgfall{display:none}
+main,header,footer{position:relative;z-index:1}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* portada */
-.hero{background:radial-gradient(900px 500px at 82% 42%,rgba(63,191,154,.12),transparent 65%),var(--band);color:var(--band-ink);padding-block:clamp(56px,7vw,96px) 0;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
-.hero-grid>*{min-width:0}
-.hero .kicker{color:var(--band-green)}
-.hero h1{font-size:clamp(2.2rem,1.3rem + 2.9vw,3.5rem);line-height:1.08;font-weight:700;letter-spacing:-.028em;margin-top:18px}
-.hero h1 em{font-style:normal;color:var(--band-green)}
-.hero .sub{font-size:clamp(1.08rem,1rem + .3vw,1.22rem);color:var(--band-muted);max-width:44ch;margin-top:22px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.stage{position:relative;aspect-ratio:620/400;max-width:100%}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage .lbl{position:absolute;font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--band-ink)}
-.stage .lbl.out{color:var(--band-green)}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.stage{max-width:560px}}
-@media (max-width:620px){.stage .lbl{font-size:.66rem}.stage .lbl.out{left:auto!important;right:0;top:22%!important;text-align:right}}
-.kpis{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--band-line);display:grid;grid-template-columns:repeat(4,1fr)}
-.kpis div{padding:24px 20px 30px;border-left:1px solid var(--band-line);display:grid;gap:4px;align-content:start}
-.kpis div:first-child{border-left:0;padding-left:0}
-.kpis b{font-family:var(--f-display);font-size:clamp(1.6rem,1.1rem + 1.4vw,2.2rem);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kpis span{color:var(--band-muted);font-size:.95rem;line-height:1.4}
-@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpis div:nth-child(3){border-left:0;padding-left:0}.kpis div:nth-child(n+3){border-top:1px solid var(--band-line)}}
-@media (max-width:440px){.kpis{grid-template-columns:1fr}.kpis div{border-left:0!important;padding-left:0;border-top:1px solid var(--band-line)}.kpis div:first-child{border-top:0}}
+/* Encabezado */
+.bar{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--steel),var(--green));transform-origin:left;transform:scaleX(0);z-index:60}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(5,11,20,.72);backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;align-items:center}
+.logo svg{height:34px;width:auto}
+.nav{display:none;gap:4px;align-items:center}
+.nav a{font-size:.94rem;color:var(--ink2);text-decoration:none;padding:9px 14px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:rgba(143,177,207,.08)}
+.nav .btn{padding:11px 18px;margin-left:10px;font-size:.92rem;color:#03140e}
+@media (min-width:980px){.nav{display:flex}#menu{display:none}}
+#menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600;padding:10px 16px;border:1px solid var(--line2);border-radius:999px}
+#menu summary::-webkit-details-marker{display:none}
+#menu nav{position:absolute;right:16px;top:70px;background:rgba(8,19,31,.97);border:1px solid var(--line2);border-radius:18px;padding:10px;display:grid;min-width:230px;backdrop-filter:blur(14px)}
+#menu nav a{padding:12px 14px;text-decoration:none;border-radius:10px}
+#menu nav a:hover{background:rgba(143,177,207,.1)}
 
-/* cifra */
-.big .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,80px);align-items:center}
-.big .wrap>*{min-width:0}
-.big-copy{display:grid;gap:14px}
-.big .num{font-family:var(--f-display);font-weight:800;font-size:clamp(3.2rem,1.6rem + 5.4vw,5.6rem);line-height:.92;letter-spacing:-.045em;color:var(--green-ink);font-variant-numeric:tabular-nums;margin:6px 0}
-.big .num .upto{display:block;font-size:.22em;letter-spacing:0;font-weight:600;color:var(--muted);margin-bottom:8px}
-.big .num small{display:block;font-size:.24em;letter-spacing:0;font-weight:600;color:var(--ink);margin-top:10px}
-.big-copy>p:not(.num):not(.kicker){color:var(--muted);max-width:46ch}
-.meter{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 24px;display:grid;gap:18px}
-.meter figcaption{font-family:var(--f-display);font-weight:600;font-size:1.05rem}
-.meter .row{display:grid;grid-template-columns:96px 1fr 68px;gap:14px;align-items:center}
-.meter .tag{font-weight:600;color:var(--muted);font-size:.95rem}
-.meter .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--line)}
-.meter .seg{display:block;transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.meter .seg.now{background:var(--steel)}
-.meter .seg.plus{background:var(--green);box-shadow:inset 3px 0 0 var(--bg);transition-delay:.5s}
-.js .meter.pre .seg{transform:scaleX(.001)}
-.meter .val{font-family:var(--f-display);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.meter .legend{display:flex;gap:20px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
-.meter .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
-.meter .k.now{background:var(--steel)}.meter .k.plus{background:var(--green)}
-.note{font-size:.86rem;color:var(--muted);line-height:1.5}
-@media (max-width:900px){.big .wrap{grid-template-columns:1fr}}
-@media (max-width:460px){.meter .row{grid-template-columns:1fr 64px}.meter .tag{grid-column:1/-1}}
+/* Portada */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:60px;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(2.6rem,1.2rem + 5.2vw,5.9rem);max-width:15ch;margin-top:26px;font-weight:600;letter-spacing:-.035em}
+.hero h1 em.s{font-size:1.06em}
+.hero .sub{margin-top:28px;max-width:46ch;color:var(--ink2);font-size:clamp(1.06rem,1rem + .35vw,1.25rem)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.hero .meta{margin-top:72px;display:flex;gap:36px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.hero .meta b{display:block;color:var(--ink);font-family:var(--f-disp);font-size:1.6rem;letter-spacing:-.02em;text-transform:none;font-weight:600;margin-bottom:4px}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);z-index:1}
+.cue i{width:1px;height:46px;background:linear-gradient(var(--green),transparent);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-46px;width:1px;height:46px;background:linear-gradient(transparent,#fff,transparent);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{to{top:46px}}
+@media (max-height:720px),(max-width:720px){.cue{display:none}}
+/* entrada palabra por palabra */
+.js .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js .split .w>span{display:inline-block;transform:translateY(105%);animation:up 1.1s var(--ease) forwards;animation-delay:calc(var(--i) * 70ms + 150ms)}
+@keyframes up{to{transform:none}}
+.js .fade-in{opacity:0;animation:fi 1.2s var(--ease) forwards;animation-delay:var(--d,.6s)}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-/* diagrama */
-.diagram{background:var(--band);border:1px solid var(--band-line);border-radius:18px;padding:clamp(16px,2.5vw,28px);color:var(--band-ink)}
-.dg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.dg-scroll svg{display:block;width:100%;min-width:760px;height:auto}
-.dg-hint{display:none;font-size:.85rem;color:var(--band-muted);margin-top:8px}
-@media (max-width:820px){.dg-hint{display:block}}
-.node{cursor:pointer}
-.node rect{transition:fill .2s,stroke .2s}
-.node:hover rect.box,.node:focus-visible rect.box{stroke:#3fbf9a}
-.node.on rect.box{fill:#1a3d60;stroke:#3fbf9a;stroke-width:2}
-.node:focus{outline:none}
-.node:focus-visible rect.box{stroke-width:3}
-.wire{fill:none;stroke:#244566;stroke-width:2}
-.flow{fill:none;stroke-width:2.5;stroke-dasharray:4 10;animation:dash 1.2s linear infinite}
+/* Cinta */
+.marquee{border-block:1px solid var(--line);background:rgba(5,11,20,.6);backdrop-filter:blur(6px);overflow:hidden;padding-block:22px}
+.marquee .track{display:flex;gap:56px;width:max-content;animation:mq 48s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:var(--f-disp);font-size:clamp(1.1rem,1rem + .6vw,1.6rem);color:var(--ink3);white-space:nowrap;display:flex;align-items:center;gap:56px;letter-spacing:-.01em}
+.marquee span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.8}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Historia con scroll */
+.story{height:420vh}
+.story .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.story .wrap{position:relative;height:100%;display:flex;align-items:center}
+.chap{position:absolute;left:0;max-width:min(520px,100%);opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .9s var(--ease);pointer-events:none}
+.chap.on{opacity:1;transform:none;pointer-events:auto}
+.chap .n{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.16em;color:var(--green);text-transform:uppercase}
+.chap h2{font-size:clamp(2.2rem,1.3rem + 3.6vw,4.4rem);margin-top:18px}
+.chap p{margin-top:22px;color:var(--ink2);font-size:clamp(1.04rem,1rem + .3vw,1.2rem);max-width:44ch}
+.chap .fact{margin-top:28px;display:inline-flex;gap:14px;align-items:baseline;padding:14px 18px;border:1px solid var(--line2);border-radius:14px;background:rgba(8,19,31,.55);backdrop-filter:blur(10px);font-size:.95rem;color:var(--ink2)}
+.chap .fact b{white-space:nowrap;font-family:var(--f-disp);font-size:1.5rem;color:var(--ink);letter-spacing:-.02em}
+.dots{position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;gap:18px}
+.dots span{display:flex;align-items:center;gap:12px;justify-content:flex-end;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);transition:color .4s}
+.dots span::after{content:"";width:28px;height:2px;background:var(--line2);transition:width .5s var(--ease),background .4s}
+.dots span.on{color:var(--ink)}
+.dots span.on::after{width:52px;background:var(--green)}
+@media (max-width:899px){
+  .dots{display:none}
+  .chap{bottom:9svh;max-width:100%;background:linear-gradient(180deg,rgba(5,11,20,0),rgba(5,11,20,.85) 22%);padding-top:40px}
+  .story .wrap{align-items:flex-end}
+}
+/* sin JS: capítulos apilados */
+html:not(.js) .story{height:auto}
+html:not(.js) .story .stick{position:static;height:auto;display:block}
+html:not(.js) .story .wrap{display:grid;gap:80px;padding-block:120px}
+html:not(.js) .chap{position:static;opacity:1;transform:none}
+html:not(.js) .dots{display:none}
+
+/* Revelado genérico */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* Cifras */
+.numbers{background:var(--bg)}
+.numbers .top{display:grid;gap:56px;align-items:end}
+@media (min-width:960px){.numbers .top{grid-template-columns:1.15fr 1fr}}
+.mega{font-family:var(--f-disp);font-weight:600;letter-spacing:-.05em;line-height:.85;font-size:clamp(5.4rem,2rem + 14vw,13.5rem);background:linear-gradient(180deg,#fff 20%,#9fe3cd 120%);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:flex-start;gap:.04em}
+.mega small{font-size:.32em;letter-spacing:-.02em;margin-top:.18em;-webkit-text-fill-color:var(--ink2);color:var(--ink2)}
+.upto{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);display:block;margin:28px 0 14px}
+.numbers h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem);max-width:20ch;margin-top:20px}
+.numbers .top p.lede{margin-top:18px}
+.meter{border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(180deg,rgba(18,36,58,.5),rgba(8,19,31,.3))}
+.meter figcaption{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:24px}
+.meter .row{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;margin-bottom:16px;font-size:.94rem}
+.meter .row .t{color:var(--ink2)}
+.meter .row .v{font-family:var(--f-disp);font-weight:600;font-variant-numeric:tabular-nums}
+.meter .track{height:14px;border-radius:999px;background:rgba(143,177,207,.08);display:flex;overflow:hidden}
+.meter .seg{height:100%;transform-origin:left;transition:transform 1.6s var(--ease)}
+.meter .seg.now{background:linear-gradient(90deg,#24496d,var(--mist))}
+.meter .seg.plus{background:var(--green);box-shadow:0 0 18px var(--green-glow);transition-delay:.9s}
+.js .meter:not(.in) .seg{transform:scaleX(0)}
+.meter .note{margin-top:20px;font-size:.84rem;color:var(--ink3);line-height:1.5}
+.kpis{margin-top:110px;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.kpis>div{padding:30px 22px 0 0;border-right:1px solid var(--line)}
+.kpis>div:nth-child(2n){border-right:0;padding-left:22px}
+.kpis>div:nth-child(n+3){margin-top:30px;border-top:1px solid var(--line)}
+@media (min-width:900px){.kpis{grid-template-columns:repeat(4,1fr)}.kpis>div{padding:34px 26px 0;border-right:1px solid var(--line)!important;border-top:0!important;margin-top:0!important}.kpis>div:first-child{padding-left:0}.kpis>div:last-child{border-right:0!important}}
+.kpis b{display:block;font-family:var(--f-disp);font-weight:600;font-size:clamp(2.1rem,1.4rem + 2.2vw,3.4rem);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.kpis span{display:block;margin-top:12px;color:var(--ink2);font-size:.94rem;max-width:26ch}
+
+/* Plataforma: diagrama fijo + pasos */
+.platform{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.platform .head{max-width:760px}
+.platform .head h2{margin-top:20px}
+.platform .head p{margin-top:22px}
+.pipe{display:grid;gap:40px;margin-top:80px}
+@media (min-width:960px){.pipe{grid-template-columns:1.05fr 1fr;gap:80px}}
+.pipe .viz{position:sticky;top:84px;height:min(640px,calc(100svh - 110px));z-index:2;border:1px solid var(--line);border-radius:26px;background:radial-gradient(70% 60% at 50% 40%,rgba(63,191,154,.08),transparent 70%),rgba(8,19,31,.75);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+.pipe .viz svg{width:100%;height:100%}
+@media (max-width:959px){.pipe .viz{top:70px;height:40svh;border-radius:18px}}
+.viz .nd rect{fill:#0d1d30;stroke:rgba(143,177,207,.28);stroke-width:1.2;transition:fill .5s,stroke .5s}
+.viz .nd text{fill:#b3c4d4;font-family:var(--f-body);font-size:15px;font-weight:500;transition:fill .4s}
+.viz .nd text.k{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;fill:#7d95ad}
+.viz .nd.on rect{fill:#10372f;stroke:var(--green);filter:url(#glow)}
+.viz .nd.on text{fill:#fff}
+.viz .nd.on text.k{fill:var(--green)}
+.viz .nd.done rect{stroke:rgba(63,191,154,.55)}
+.viz .ln{fill:none;stroke:rgba(143,177,207,.22);stroke-width:1.4}
+.viz .fl{fill:none;stroke:var(--green);stroke-width:2;stroke-dasharray:4 10;opacity:0;transition:opacity .5s}
+.viz .fl.on{opacity:1;animation:dash 1.2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-28}}
-.dg-text{font-family:var(--f-display)}
-.dg-panel{margin-top:18px;border-top:1px solid var(--band-line);padding-top:20px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;min-height:96px}
-.dg-panel .step{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--band-green)}
-.dg-panel h3{font-size:1.35rem;margin-top:6px}
-.dg-panel p{color:var(--band-muted)}
-@media (max-width:640px){.dg-panel{grid-template-columns:1fr;gap:8px}}
+.steps{display:grid}
+.step{min-height:72svh;display:flex;flex-direction:column;justify-content:center;padding-block:40px;opacity:.28;transition:opacity .6s var(--ease)}
+.step.on{opacity:1}
+.step .k{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.step h3{font-size:clamp(1.8rem,1.3rem + 1.8vw,2.8rem);margin-top:14px}
+.step p{margin-top:18px;color:var(--ink2);max-width:46ch}
+.step ul{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.step li{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2)}
+@media (max-width:959px){.step{min-height:56svh}}
+html:not(.js) .step{opacity:1}
 
-/* para quién: pestañas */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:32px}
-.tabs button{font:inherit;font-family:var(--f-display);font-weight:600;font-size:1rem;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:12px 6px;margin-right:18px;cursor:pointer;min-height:48px}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--green)}
-.tabpanel{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
-.tabpanel>*{min-width:0}
-.tabpanel h3{font-size:1.6rem;font-weight:700;margin-bottom:12px}
-.tabpanel p{color:var(--muted)}
-.ticks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.ticks li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start}
-.ticks svg{width:22px;height:22px;color:var(--green-ink);margin-top:3px}
-@media (max-width:820px){.tabpanel{grid-template-columns:1fr;gap:24px}}
+/* Producto */
+.product{background:var(--bg2);overflow:hidden}
+.product .glow{position:absolute;left:50%;top:38%;width:1100px;height:700px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(63,191,154,.16),transparent);pointer-events:none}
+.product .head{text-align:center;max-width:820px;margin-inline:auto}
+.product .head .kicker::after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.product .head h2{margin-top:20px}
+.product .head p{margin:22px auto 0}
+.product .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.frame{margin-top:72px;border-radius:20px;border:1px solid var(--line2);background:#071220;box-shadow:0 60px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden;transform-origin:50% 0;position:relative}
+.js .frame{transform:perspective(1600px) rotateX(16deg) scale(.94);opacity:.4;transition:transform 1.4s var(--ease),opacity 1.2s var(--ease)}
+.js .frame.in{transform:none;opacity:1}
+.chrome{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);background:#0a1726}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#1f3550}
+.chrome .url{margin-left:14px;flex:1;max-width:420px;font-family:var(--f-mono);font-size:.74rem;color:var(--ink3);background:#06101c;border:1px solid var(--line);border-radius:8px;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash{padding:clamp(16px,2.5vw,30px);display:grid;gap:18px}
+.dash .banner{font-size:.82rem;color:#f2d38a;background:rgba(242,211,138,.08);border:1px solid rgba(242,211,138,.25);border-radius:10px;padding:9px 14px}
+.dk{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:820px){.dk{grid-template-columns:repeat(4,1fr)}}
+.dk div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(18,36,58,.35)}
+.dk span{font-size:.78rem;color:var(--ink3);display:block}
+.dk b{font-family:var(--f-disp);font-size:clamp(1.3rem,1rem + 1vw,1.9rem);font-weight:600;letter-spacing:-.03em;display:block;margin-top:6px;font-variant-numeric:tabular-nums}
+.dk b small{font-size:.55em;color:var(--ink3);font-weight:500;letter-spacing:0}
+.dg2{display:grid;gap:18px}
+@media (min-width:900px){.dg2{grid-template-columns:1fr 1.2fr}}
+.pane{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(18,36,58,.25);min-width:0}
+.pane h4{margin:0 0 16px;font:600 .9rem/1.3 var(--f-body);color:var(--ink)}
+.pane h4 span{display:block;font-weight:400;color:var(--ink3);font-size:.78rem;margin-top:2px}
+.rules{display:grid;gap:9px}
+.rules .r{display:grid;grid-template-columns:30px 1fr 64px;gap:10px;align-items:center;font-size:.8rem}
+.rules .r em{font-style:normal;font-family:var(--f-mono);color:var(--ink3);font-size:.74rem}
+.rules .r .b{height:20px;border-radius:5px;background:rgba(143,177,207,.07);position:relative;overflow:hidden}
+.rules .r .b i{position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,#24496d,var(--mist));border-radius:5px;transform-origin:left;transition:transform 1.3s var(--ease);transition-delay:calc(var(--n) * 80ms + .3s)}
+.rules .r.hot .b i{background:linear-gradient(90deg,var(--green2),var(--green))}
+.rules .r .b s{position:absolute;left:8px;top:50%;transform:translateY(-50%);text-decoration:none;font-size:.72rem;color:#dfe8f1;white-space:nowrap;z-index:1}
+.rules .r .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.js .frame:not(.in) .rules .b i{transform:scaleX(0)}
+.rank{width:100%;border-collapse:collapse;font-size:.8rem}
+.rank th{text-align:left;font-weight:500;color:var(--ink3);font-size:.72rem;padding:0 8px 10px 0;border-bottom:1px solid var(--line)}
+.rank td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.rank td:first-child{color:var(--ink);white-space:normal}
+.rank td.n{text-align:right;font-variant-numeric:tabular-nums}
+.rank .sc{display:inline-block;min-width:44px;text-align:center;padding:3px 8px;border-radius:999px;background:rgba(63,191,154,.14);color:var(--green);font-weight:600;font-variant-numeric:tabular-nums}
+.rank .hide{display:none}
+@media (min-width:640px){.rank .hide{display:table-cell}}
+.dnote{text-align:center;color:var(--ink3);font-size:.86rem;margin-top:22px}
 
-/* por qué importa */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--band-line)}
-.cards div{padding:30px 28px 8px 0;display:grid;gap:10px;align-content:start}
-.cards div+div{padding-left:28px;border-left:1px solid var(--band-line)}
-.cards svg{width:34px;height:34px;color:var(--band-green)}
-.cards p{color:var(--band-muted)}
-@media (max-width:860px){.cards{grid-template-columns:1fr}.cards div+div{padding-left:0;border-left:0;border-top:1px solid var(--band-line)}}
+/* Para quién */
+.who{background:var(--bg2)}
+.who .grid{display:grid;gap:56px}
+@media (min-width:960px){.who .grid{grid-template-columns:.9fr 1.1fr;gap:90px}}
+.who h2{margin-top:20px}
+.tabs{display:grid;gap:10px;margin-top:40px}
+.tabs button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;font-family:var(--f-disp);font-size:1.12rem;font-weight:500;color:var(--ink2);transition:border-color .3s,background .3s,color .3s}
+.tabs button::after{content:"→";font-family:var(--f-body);transition:transform .4s var(--ease);opacity:.5}
+.tabs button:hover{border-color:var(--line2);color:var(--ink)}
+.tabs button[aria-selected="true"]{border-color:var(--green);background:rgba(63,191,154,.07);color:var(--ink)}
+.tabs button[aria-selected="true"]::after{transform:translateX(4px);opacity:1;color:var(--green)}
+.tabs button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.panel{border:1px solid var(--line);border-radius:26px;padding:clamp(26px,3vw,44px);background:linear-gradient(160deg,rgba(18,36,58,.6),rgba(8,19,31,.4));position:relative;overflow:hidden;min-height:100%}
+.panel::before{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(63,191,154,.2),transparent)}
+.panel .big{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.panel h3{font-size:clamp(1.6rem,1.2rem + 1.5vw,2.4rem);margin-top:16px;max-width:18ch}
+.panel p{margin-top:18px;color:var(--ink2);max-width:52ch}
+.panel ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.panel li{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:.98rem}
+.panel li svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--green)}
+.panel[hidden]{display:none}
+.panel.show{animation:fi .7s var(--ease)}
 
-/* ruta */
-.road{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
-.road .prog{position:absolute;left:0;top:9px;height:2px;width:100%;background:linear-gradient(90deg,var(--mist),var(--green));transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.js .road.pre .prog{transform:scaleX(0)}
-.road>div{position:relative;padding:36px 22px 0 0;display:grid;gap:6px;align-content:start}
-.road>div::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--steel)}
-.road>div:last-child::before{background:var(--green);border-color:var(--green)}
-.road .when{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;color:var(--steel)}
-.road b{font-family:var(--f-display);font-size:1.7rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.road p{color:var(--muted);font-size:.98rem}
-@media (max-width:820px){.road{grid-template-columns:1fr 1fr;row-gap:36px}.road::before,.road .prog{display:none}}
-@media (max-width:460px){.road{grid-template-columns:1fr}}
+/* Por qué importa (claro) */
+.paper{background:var(--paper);color:var(--paper-ink)}
+.paper .kicker{color:var(--paper-green)}
+.paper .lede{color:var(--paper-ink2)}
+.why .head{display:grid;gap:24px;align-items:end}
+@media (min-width:960px){.why .head{grid-template-columns:1.2fr 1fr}}
+.why .head h2{margin-top:20px}
+.cards{display:grid;gap:18px;margin-top:70px}
+@media (min-width:860px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;border-radius:24px;padding:34px 30px 32px;background:#fff;border:1px solid var(--paper-line);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(11,31,51,.35)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(63,191,154,.14),transparent 50%);opacity:0;transition:opacity .4s}
+.card:hover::before{opacity:1}
+.card .no{font-family:var(--f-serif);font-style:italic;font-size:3.6rem;line-height:1;color:var(--paper-green)}
+.card h3{font-size:1.5rem;margin-top:40px}
+.card p{margin-top:12px;color:var(--paper-ink2)}
 
-/* video */
-.vid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
-.vid>*{min-width:0}
-.vid video{width:100%;max-width:100%;aspect-ratio:16/9;border-radius:var(--r);background:#000;display:block;border:1px solid var(--band-line)}
-@media (max-width:860px){.vid{grid-template-columns:1fr;gap:28px}}
+/* Ruta */
+.road{background:var(--paper);color:var(--paper-ink);padding-top:0}
+.road h2{margin-top:20px}
+.tl{margin-top:70px;display:grid;gap:30px;position:relative}
+@media (min-width:860px){.tl{grid-template-columns:repeat(4,1fr);gap:24px}}
+.tl .rail{position:absolute;left:0;right:0;top:9px;height:2px;background:var(--paper-line);display:none}
+.tl .rail i{position:absolute;inset:0;background:linear-gradient(90deg,var(--steel),var(--green));transform-origin:left;transform:scaleX(0);transition:transform 2s var(--ease)}
+.tl.in .rail i{transform:scaleX(1)}
+@media (min-width:860px){.tl .rail{display:block}}
+.tl>div{position:relative;padding-top:42px;border-left:2px solid var(--paper-line);padding-left:20px}
+@media (min-width:860px){.tl>div{border-left:0;padding-left:0}}
+.tl>div::before{content:"";position:absolute;left:-11px;top:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--steel)}
+@media (min-width:860px){.tl>div::before{left:0}}
+.tl>div:last-child::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 6px rgba(63,191,154,.2)}
+.tl .when{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-ink2)}
+.tl b{display:block;font-family:var(--f-disp);font-size:clamp(2rem,1.5rem + 1.6vw,3rem);letter-spacing:-.04em;margin-top:10px;line-height:1}
+.tl p{margin-top:10px;color:var(--paper-ink2);font-size:.96rem;max-width:26ch}
 
-/* confianza */
-.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.trust-grid>*{min-width:0}
-.layers{display:grid;gap:10px}
-.layers div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.layers svg{width:26px;height:26px;color:var(--green-ink);justify-self:center}
-.layers b{font-family:var(--f-display);font-weight:600;display:block}
-.layers span{color:var(--muted);font-size:.95rem}
-.sources{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
-.sources span{font-family:var(--f-mono);font-size:.82rem;letter-spacing:.06em;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
-@media (max-width:860px){.trust-grid{grid-template-columns:1fr;gap:32px}}
+/* Video */
+.video{background:var(--bg)}
+.video .grid{display:grid;gap:40px;align-items:center}
+@media (min-width:960px){.video .grid{grid-template-columns:.8fr 1.2fr;gap:70px}}
+.video h2{margin-top:20px}
+.video p.lede{margin-top:20px}
+.vbox{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 100px -40px rgba(63,191,154,.25)}
+.vbox video{width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
 
-/* preguntas */
-.faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:860px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-family:var(--f-display);font-weight:600;font-size:1.15rem;min-height:48px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--green-ink);border-bottom:2px solid var(--green-ink);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:6px}
-.faq details[open] summary::after{transform:rotate(-135deg)}
-.faq details p{color:var(--muted);padding:0 0 22px;max-width:70ch}
+/* Confianza */
+.trust{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.trust .grid{display:grid;gap:56px}
+@media (min-width:960px){.trust .grid{grid-template-columns:1fr 1fr;gap:90px}}
+.trust h2{margin-top:20px}
+.trust .lede{margin-top:22px}
+.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.src span{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2)}
+.src+p{margin-top:12px;font-size:.84rem;color:var(--ink3)}
+.layers{display:grid;gap:14px}
+.layer{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:rgba(18,36,58,.35);transition:border-color .3s,transform .5s var(--ease)}
+.layer:hover{border-color:var(--line2);transform:translateX(4px)}
+.layer .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(63,191,154,.1);color:var(--green)}
+.layer .ic svg{width:22px;height:22px}
+.layer b{display:block;font-family:var(--f-disp);font-size:1.1rem;font-weight:600}
+.layer span{display:block;color:var(--ink2);font-size:.94rem;margin-top:4px}
 
-/* contacto */
-.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.c-grid>*{min-width:0}
-@media (max-width:860px){.c-grid{grid-template-columns:1fr;gap:36px}}
-form{display:grid;gap:16px}
-label{display:grid;gap:6px;font-weight:600;font-size:.95rem;color:var(--band-muted)}
-input,textarea{font:inherit;font-size:1rem;min-height:50px;color:var(--band-ink);background:var(--band-2);border:1px solid #4d6f92;border-radius:8px;padding:12px 14px;width:100%}
-textarea{min-height:120px;resize:vertical}
-input:focus,textarea:focus{outline:3px solid var(--band-green);outline-offset:0;border-color:transparent}
-input[aria-invalid="true"]{border-color:#ff8f7f}
-.err{color:#ffb4a8;font-size:.88rem;font-weight:500}
-.err:empty{display:none}
-.form-msg{color:var(--band-green);min-height:1.5em}
-.mail{margin-top:26px;font-family:var(--f-display);font-weight:600;font-size:1.1rem;user-select:all}
+/* Preguntas */
+.faq{background:var(--bg2)}
+.faq .grid{display:grid;gap:40px}
+@media (min-width:960px){.faq .grid{grid-template-columns:.8fr 1.2fr;gap:90px}}
+.faq h2{margin-top:20px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa details:first-child{border-top:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:26px 0;font-family:var(--f-disp);font-size:clamp(1.1rem,1rem + .5vw,1.4rem);font-weight:500;letter-spacing:-.015em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);position:relative;transition:transform .4s var(--ease),background .3s,border-color .3s}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.qa summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.qa details[open] summary i{background:var(--green);border-color:var(--green)}
+.qa details[open] summary i::before,.qa details[open] summary i::after{background:#03140e}
+.qa details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.qa details p{padding:0 50px 28px 0;color:var(--ink2);max-width:62ch}
 
-footer{background:var(--band);color:var(--band-muted);border-top:1px solid var(--band-line);font-size:.9rem}
-footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-footer svg{height:30px;width:auto}
-footer p{max-width:70ch}
+/* Contacto */
+.contact{background:var(--bg);overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;bottom:-420px;width:1200px;height:800px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(63,191,154,.18),transparent);pointer-events:none}
+.contact .grid{display:grid;gap:56px;position:relative}
+@media (min-width:960px){.contact .grid{grid-template-columns:1fr 1fr;gap:90px}}
+.contact h2{font-size:clamp(2.4rem,1.4rem + 4vw,5rem);margin-top:20px}
+.contact .lede{margin-top:24px}
+.mail{margin-top:30px;font-family:var(--f-mono);color:var(--ink2)}
+form{display:grid;gap:14px;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,36px);background:rgba(8,19,31,.6);backdrop-filter:blur(10px)}
+form label{display:grid;gap:8px;font-size:.88rem;color:var(--ink2)}
+form input,form textarea{font:inherit;color:var(--ink);background:#06101c;border:1px solid var(--line2);border-radius:12px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+form input:focus,form textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(63,191,154,.2)}
+form textarea{min-height:120px;resize:vertical}
+.err{color:#ff9d8a;font-size:.82rem;min-height:1em}
+.form-msg{color:var(--green);min-height:1.4em;font-size:.92rem}
+form .btn{justify-self:start;margin-top:6px}
+
+/* Pie */
+footer{background:var(--bg);border-top:1px solid var(--line);overflow:hidden}
+.fbig{font-family:var(--f-disp);font-weight:700;letter-spacing:-.06em;line-height:.8;font-size:clamp(5rem,2rem + 18vw,19rem);text-align:center;color:transparent;-webkit-text-stroke:1px rgba(143,177,207,.22);margin-top:70px;margin-bottom:-.12em;user-select:none;background:linear-gradient(180deg,rgba(63,191,154,.25),transparent 75%);-webkit-background-clip:text;background-clip:text}
+.frow{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-top:56px}
+.frow nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.frow nav a{color:var(--ink2);text-decoration:none;font-size:.92rem}
+.frow nav a:hover{color:var(--ink)}
+.legal{color:var(--ink3);font-size:.82rem;margin-top:28px;max-width:80ch}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .marquee .track{animation:none}
+}
 </style>
+</head>
+<body>
 
-<a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="top">
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<header id="top">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Cauce Inteligencia Tributaria, inicio"><svg viewBox="0 0 1320 340" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M30 70 C130 70 150 170 250 170" stroke="#8fb1cf" stroke-width="22"/><path d="M30 270 C130 270 150 170 250 170" stroke="#5f86ab" stroke-width="22"/><path d="M30 170 L250 170" stroke="#f4f6f8" stroke-width="22"/><path d="M250 170 L320 170" stroke="#3fbf9a" stroke-width="34"/></g><circle cx="320" cy="170" r="30" fill="#3fbf9a"/><text x="390" y="200" font-family="Fira Sans,Helvetica,Arial,sans-serif" font-size="128" font-weight="800" letter-spacing="10" fill="#f4f6f8">CAUCE</text><text x="394" y="262" font-family="Helvetica,Arial,sans-serif" font-size="38" letter-spacing="6" fill="#a9bccd">INTELIGENCIA TRIBUTARIA</text></svg></a>
+    <a class="logo" href="#main" aria-label="Cauce Inteligencia Tributaria, inicio"><svg viewBox="0 0 1320 340" role="img" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M30 70 C130 70 150 170 250 170" stroke="#8fb1cf" stroke-width="22"/><path d="M30 270 C130 270 150 170 250 170" stroke="#5f86ab" stroke-width="22"/><path d="M30 170 L250 170" stroke="#f4f6f8" stroke-width="22"/><path d="M250 170 L320 170" stroke="#3fbf9a" stroke-width="34"/></g><circle cx="320" cy="170" r="30" fill="#3fbf9a"/><text x="390" y="200" font-family="Inter Tight,Helvetica,Arial,sans-serif" font-size="128" font-weight="700" letter-spacing="6" fill="#f4f6f8">CAUCE</text><text x="394" y="262" font-family="JetBrains Mono,monospace" font-size="34" letter-spacing="6" fill="#a9bccd">INTELIGENCIA TRIBUTARIA</text></svg></a>
     <nav class="nav" aria-label="Principal">
+      <a href="#historia">Cómo funciona</a>
       <a href="#plataforma">Plataforma</a>
+      <a href="#producto">Producto</a>
       <a href="#para-quien">Para quién</a>
-      <a href="#ruta">Implementación</a>
       <a href="#confianza">Confianza</a>
-      <a href="#preguntas">Preguntas</a>
-      <a class="btn pri" href="#contacto">Contáctanos</a>
+      <a class="btn pri" href="#contacto">Agenda una demostración</a>
     </nav>
-    <details class="menu" id="menu"><summary aria-label="Abrir menú"><i aria-hidden="true"></i>Menú</summary>
-      <nav aria-label="Principal (móvil)"><a href="#plataforma">Plataforma</a><a href="#para-quien">Para quién</a><a href="#ruta">Implementación</a><a href="#confianza">Confianza</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contáctanos</a></nav>
+    <details id="menu">
+      <summary aria-label="Abrir menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</summary>
+      <nav aria-label="Principal (móvil)">
+        <a href="#historia">Cómo funciona</a><a href="#plataforma">Plataforma</a><a href="#producto">Producto</a><a href="#para-quien">Para quién</a><a href="#confianza">Confianza</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+      </nav>
     </details>
   </div>
 </header>
 
-<main id="contenido" tabindex="-1">
-<section class="hero" id="inicio">
+<main id="main">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="bgfall" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="kicker">Inteligencia tributaria · TRAZA CO₂</p>
-        <h1>Cada tonelada de carbono, <em>medida con precisión y cobrada como marca la ley.</em></h1>
-        <p class="sub">Cauce une datos fiscales, aduaneros y ambientales en una sola plataforma para que el impuesto al carbono se cobre completo, sin crear impuestos nuevos.</p>
-        <div class="cta">
-          <a class="btn pri" href="#plataforma">Conoce la plataforma
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn ghost" href="#video">Ver el video</a>
-        </div>
-      </div>
-      <div class="stage" role="img" aria-label="Tres fuentes de información, facturas, aduanas y reportes ambientales, se unen en un solo resultado: lo que realmente se debe">
-        <canvas id="flowcv" aria-hidden="true"></canvas>
-        <div class="lbl" style="left:0;top:8%">Facturas</div>
-        <div class="lbl" style="left:0;top:42%">Aduanas</div>
-        <div class="lbl" style="left:0;bottom:7%">Reportes ambientales</div>
-        <div class="lbl out" style="left:76%;top:42%">Lo que<br>se debe</div>
-      </div>
+    <p class="kicker fade-in" style="--d:.1s">TRAZA CO₂ · Fiscalización del impuesto al carbono</p>
+    <h1 id="h1" class="split">Inteligencia tributaria para la <em class="s">economía del carbono.</em></h1>
+    <p class="sub fade-in" style="--d:.9s">Medimos el carbono de cada contribuyente con datos oficiales para que el impuesto que ya marca la ley se cobre completo.</p>
+    <div class="ctas fade-in" style="--d:1.05s">
+      <a class="btn pri" href="https://cause-demo.onrender.com" target="_blank" rel="noopener">Ver la demo en vivo<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+      <a class="btn ghost" href="#historia">Cómo funciona</a>
     </div>
-    <div class="kpis" aria-label="Cifras oficiales">
-      <div><b data-count="10518" data-fmt="int">10,518</b><span>millones de pesos recauda el impuesto al carbono en 2026</span></div>
-      <div><b data-count="973" data-fmt="int">973</b><span>plantas industriales reportan sus emisiones a SEMARNAT</span></div>
-      <div><b data-count="7" data-fmt="int">7</b><span>fuentes oficiales de datos que la plataforma cruza</span></div>
-      <div><b data-count="8" data-fmt="int" data-suffix=" días">8 días</b><span>tarda el ciclo mensual, del dato al caso listo</span></div>
+    <div class="meta fade-in" style="--d:1.25s">
+      <div><b>7</b>fuentes oficiales</div>
+      <div><b>8 días</b>del dato al caso</div>
+      <div><b>0</b>impuestos nuevos</div>
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true"><i></i>Desliza</div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Facturas electrónicas</span><span>Pedimentos de aduana</span><span>Controles volumétricos</span><span>Reportes de emisiones</span><span>Poderes caloríficos oficiales</span><span>Factores del IPCC</span><span>Cuotas vigentes</span>
+    <span>Facturas electrónicas</span><span>Pedimentos de aduana</span><span>Controles volumétricos</span><span>Reportes de emisiones</span><span>Poderes caloríficos oficiales</span><span>Factores del IPCC</span><span>Cuotas vigentes</span>
+  </div>
+</div>
+
+<section class="story" id="historia" aria-label="Cómo funciona, en cuatro pasos">
+  <div class="stick">
+    <div class="wrap">
+      <article class="chap on" data-c="0">
+        <p class="n">01 · Hoy</p>
+        <h2>Los datos existen. <em class="s">Están dispersos.</em></h2>
+        <p>Lo que cada empresa compra, importa y quema queda registrado en sistemas distintos que no se hablan entre sí. Por esas grietas se escapa parte del impuesto al carbono.</p>
+      </article>
+      <article class="chap" data-c="1">
+        <p class="n">02 · Unir</p>
+        <h2>Siete fuentes, <em class="s">un solo cauce.</em></h2>
+        <p>TRAZA CO₂ junta facturas, pedimentos, controles volumétricos y reportes ambientales en un mismo expediente por contribuyente, mes con mes.</p>
+        <p class="fact"><b>7</b>fuentes oficiales, cruzadas automáticamente</p>
+      </article>
+      <article class="chap" data-c="2">
+        <p class="n">03 · Medir</p>
+        <h2>Cada litro, <em class="s">en toneladas de CO₂.</em></h2>
+        <p>Convertimos cada combustible en energía y luego en emisiones con los poderes caloríficos oficiales y los factores del IPCC. El mismo método del registro nacional de emisiones.</p>
+        <p class="fact"><b>10 m</b>mide la esfera que ocupa una tonelada de CO₂</p>
+      </article>
+      <article class="chap" data-c="3">
+        <p class="n">04 · Cobrar</p>
+        <h2>Lo que se debe, <em class="s">con evidencia.</em></h2>
+        <p>Comparamos lo que se pagó con lo que se emitió y ordenamos los casos por monto. La autoridad decide si envía una carta invitación o abre una revisión.</p>
+        <p class="fact"><b>8 días</b>del dato al caso listo</p>
+      </article>
+      <div class="dots" aria-hidden="true"><span class="on">Disperso</span><span>Unido</span><span>Medido</span><span>Cobrado</span></div>
     </div>
   </div>
 </section>
 
-<section class="big alt" aria-labelledby="bigT">
+<section class="numbers sec" aria-labelledby="numT">
   <div class="wrap">
-    <div class="big-copy rv">
-      <p class="kicker">Lo que está en juego</p>
-      <p class="num"><span class="upto">Hasta</span>$<span data-count="810" data-fmt="int">810</span><small>millones de pesos más cada año</small></p>
-      <h2 id="bigT" style="font-size:clamp(1.5rem,1.1rem + 1.4vw,2rem)">Recursos que hoy no llegan a las arcas públicas.</h2>
-      <p>Se recuperan solo con cobrar bien lo que ya marca la ley. Son recursos para escuelas, hospitales y transporte.</p>
+    <div class="top">
+      <div class="rv">
+        <p class="kicker">Lo que está en juego</p>
+        <span class="upto">Hasta</span>
+        <p class="mega" aria-label="810 millones de pesos"><span>$</span><span data-count="810">810</span><small>mdp</small></p>
+        <h2 id="numT">más cada año, sin subir un solo impuesto.</h2>
+        <p class="lede">Es lo que se recupera solo con cobrar completo lo que ya marca la ley. Recursos para escuelas, hospitales y transporte.</p>
+      </div>
+      <figure class="meter rv" style="--d:.15s" aria-labelledby="mT">
+        <figcaption id="mT">Impuesto al carbono · millones de pesos al año</figcaption>
+        <div class="row"><span class="t">Hoy</span><div class="track"><span class="seg now" style="width:92.85%"></span></div><span class="v">10,518</span></div>
+        <div class="row"><span class="t">Con Cauce</span><div class="track"><span class="seg now" style="width:92.85%"></span><span class="seg plus" style="width:7.15%"></span></div><span class="v">11,328</span></div>
+        <p class="note">Hoy: Ley de Ingresos de la Federación 2026. Recuperación: escenario alto de nuestra proyección con las cuotas oficiales de 2026. El escenario base es de 457 millones y la cifra se confirma en el piloto.</p>
+      </figure>
     </div>
-    <figure class="meter pre" id="meter" aria-labelledby="meterT">
-      <figcaption id="meterT">Impuesto al carbono, millones de pesos al año</figcaption>
-      <div class="row"><span class="tag">Hoy</span><div class="bar"><span class="seg now" style="width:92.85%"></span></div><span class="val">10,518</span></div>
-      <div class="row"><span class="tag">Con Cauce</span><div class="bar"><span class="seg now" style="width:92.85%"></span><span class="seg plus" style="width:7.15%"></span></div><span class="val">11,328</span></div>
-      <div class="legend"><span><i class="k now"></i>Lo que se recauda hoy</span><span><i class="k plus"></i>Lo que se recupera: +8%</span></div>
-      <p class="note">Hoy: Ley de Ingresos de la Federación 2026. Recuperación: escenario alto de nuestra proyección con las cuotas oficiales de 2026; el escenario base es de 457 millones.</p>
-    </figure>
+    <div class="kpis rv">
+      <div><b data-count="10518">10,518</b><span>millones de pesos recauda el impuesto al carbono en 2026</span></div>
+      <div><b data-count="973">973</b><span>plantas industriales reportan sus emisiones a SEMARNAT</span></div>
+      <div><b data-count="7">7</b><span>fuentes oficiales de datos que la plataforma cruza</span></div>
+      <div><b data-count="8" data-suffix=" días">8 días</b><span>tarda el ciclo mensual, del dato al caso listo</span></div>
+    </div>
   </div>
 </section>
 
-<section id="plataforma">
+<section class="platform sec" id="plataforma" aria-labelledby="platT">
   <div class="wrap">
     <div class="head rv">
-      <p class="kicker">La plataforma TRAZA CO₂</p>
-      <h2>Del dato disperso al caso con evidencia.</h2>
-      <p class="lede">Toca cada parte del diagrama para ver qué hace. La información fluye de izquierda a derecha y cada resultado regresa para mejorar el siguiente ciclo.</p>
+      <p class="kicker">La plataforma</p>
+      <h2 class="h2" id="platT">Cuatro motores. <em class="s">Un expediente.</em></h2>
+      <p class="lede">Cada mes, TRAZA CO₂ recorre el mismo camino para cada contribuyente. Desliza y sigue el dato desde la fuente hasta la decisión.</p>
     </div>
-    <div class="diagram rv">
-      <div class="dg-scroll">
-        <svg id="dg" viewBox="0 0 1100 470" role="group" aria-label="Diagrama de la plataforma TRAZA CO₂">
-          <defs>
-            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fbf9a"/></marker>
-          </defs>
-          <text x="20" y="34" fill="#b4c4d3" font-family="Fira Mono,monospace" font-size="12" letter-spacing="2">FUENTES OFICIALES</text>
-          <text x="320" y="34" fill="#b4c4d3" font-family="Fira Mono,monospace" font-size="12" letter-spacing="2">TRAZA CO₂ · DENTRO DE LA AUTORIDAD</text>
-          <text x="836" y="34" fill="#b4c4d3" font-family="Fira Mono,monospace" font-size="12" letter-spacing="2">RESULTADO</text>
-          <!-- cables -->
-          <g>
-            <path class="wire" d="M230 82 C270 82 270 235 320 235"/><path class="wire" d="M230 172 C270 172 280 235 320 235"/>
-            <path class="wire" d="M230 262 C270 262 280 235 320 235"/><path class="wire" d="M230 352 C270 352 270 235 320 235"/>
-            <path class="flow" stroke="#8fb1cf" d="M230 82 C270 82 270 235 320 235"/><path class="flow" stroke="#f4f6f8" d="M230 172 C270 172 280 235 320 235"/>
-            <path class="flow" stroke="#8fb1cf" d="M230 262 C270 262 280 235 320 235"/><path class="flow" stroke="#6f97bd" d="M230 352 C270 352 270 235 320 235"/>
-            <path class="flow" stroke="#3fbf9a" d="M790 235 C810 235 810 120 836 120" marker-end="url(#ah)"/>
-            <path class="flow" stroke="#3fbf9a" d="M960 158 L960 222" marker-end="url(#ah)"/>
-            <path class="wire" stroke-dasharray="5 6" d="M960 300 L960 430 L550 430 L550 340" marker-end="url(#ah)"/>
-          </g>
-          <text x="760" y="452" fill="#b4c4d3" font-family="Fira Sans,sans-serif" font-size="13" text-anchor="middle">Cada resultado recalibra el modelo del mes siguiente</text>
+    <div class="pipe">
+      <div class="viz" aria-hidden="true">
+        <svg viewBox="0 0 520 640" preserveAspectRatio="xMidYMid meet">
+          <defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 .25  0 0 0 0 .75  0 0 0 0 .6  0 0 0 .6 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <!-- conexiones -->
+          <path class="ln" d="M70 74 C70 120 260 110 260 150"/><path class="ln" d="M196 74 C196 110 260 110 260 150"/><path class="ln" d="M324 74 C324 110 260 110 260 150"/><path class="ln" d="M450 74 C450 120 260 110 260 150"/>
+          <path class="fl" data-s="0" d="M70 74 C70 120 260 110 260 150"/><path class="fl" data-s="0" d="M196 74 C196 110 260 110 260 150"/><path class="fl" data-s="0" d="M324 74 C324 110 260 110 260 150"/><path class="fl" data-s="0" d="M450 74 C450 120 260 110 260 150"/>
+          <path class="ln" d="M260 206 V236"/><path class="fl" data-s="1" d="M260 206 V236"/>
+          <path class="ln" d="M260 292 V322"/><path class="fl" data-s="2" d="M260 292 V322"/>
+          <path class="ln" d="M260 378 V408"/><path class="fl" data-s="3" d="M260 378 V408"/>
+          <path class="ln" d="M260 464 V494"/><path class="fl" data-s="4" d="M260 464 V494"/>
+          <path class="ln" d="M380 522 C470 522 470 178 380 178" stroke-dasharray="3 6"/>
+          <text x="478" y="356" fill="#7d95ad" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1.2" transform="rotate(90 478 356)" text-anchor="middle">RECALIBRA CADA MES</text>
           <!-- fuentes -->
-          <g class="node" tabindex="0" role="button" data-k="cfdi"><rect class="box" x="20" y="54" width="210" height="56" rx="10" fill="#13304d" stroke="#244566"/><text class="dg-text" x="38" y="78" fill="#f4f6f8" font-size="15" font-weight="600">Facturas electrónicas</text><text x="38" y="97" fill="#b4c4d3" font-size="12" font-family="Fira Mono,monospace">SAT</text></g>
-          <g class="node" tabindex="0" role="button" data-k="ped"><rect class="box" x="20" y="144" width="210" height="56" rx="10" fill="#13304d" stroke="#244566"/><text class="dg-text" x="38" y="168" fill="#f4f6f8" font-size="15" font-weight="600">Pedimentos de aduana</text><text x="38" y="187" fill="#b4c4d3" font-size="12" font-family="Fira Mono,monospace">ANAM</text></g>
-          <g class="node" tabindex="0" role="button" data-k="vol"><rect class="box" x="20" y="234" width="210" height="56" rx="10" fill="#13304d" stroke="#244566"/><text class="dg-text" x="38" y="258" fill="#f4f6f8" font-size="15" font-weight="600">Controles volumétricos</text><text x="38" y="277" fill="#b4c4d3" font-size="12" font-family="Fira Mono,monospace">SAT</text></g>
-          <g class="node" tabindex="0" role="button" data-k="amb"><rect class="box" x="20" y="324" width="210" height="56" rx="10" fill="#13304d" stroke="#244566"/><text class="dg-text" x="38" y="348" fill="#f4f6f8" font-size="15" font-weight="600">Reportes ambientales</text><text x="38" y="367" fill="#b4c4d3" font-size="12" font-family="Fira Mono,monospace">SEMARNAT</text></g>
-          <!-- motor -->
-          <rect x="320" y="54" width="470" height="350" rx="16" fill="#0f2742" stroke="#2d5b85" stroke-width="1.5"/>
-          <g fill="none" stroke="#244566" stroke-width="2"><path d="M432 235 H444"/><path d="M549 235 H561"/><path d="M666 235 H678"/></g>
-          <g class="node" tabindex="0" role="button" data-k="val"><rect class="box" x="336" y="170" width="96" height="130" rx="10" fill="#13304d" stroke="#244566"/><text x="350" y="196" fill="#3fbf9a" font-size="12" font-family="Fira Mono,monospace">01</text><text class="dg-text" x="350" y="222" fill="#f4f6f8" font-size="15" font-weight="600">Valida</text><text x="350" y="244" fill="#b4c4d3" font-size="12">estructura</text><text x="350" y="260" fill="#b4c4d3" font-size="12">y totales</text></g>
-          <g class="node" tabindex="0" role="button" data-k="co2"><rect class="box" x="444" y="170" width="105" height="130" rx="10" fill="#13304d" stroke="#244566"/><text x="458" y="196" fill="#3fbf9a" font-size="12" font-family="Fira Mono,monospace">02</text><text class="dg-text" x="458" y="222" fill="#f4f6f8" font-size="15" font-weight="600">Mide CO₂</text><text x="458" y="244" fill="#b4c4d3" font-size="12">volumen a</text><text x="458" y="260" fill="#b4c4d3" font-size="12">toneladas</text></g>
-          <g class="node" tabindex="0" role="button" data-k="calc"><rect class="box" x="561" y="170" width="105" height="130" rx="10" fill="#13304d" stroke="#244566"/><text x="575" y="196" fill="#3fbf9a" font-size="12" font-family="Fira Mono,monospace">03</text><text class="dg-text" x="575" y="222" fill="#f4f6f8" font-size="15" font-weight="600">Calcula</text><text x="575" y="244" fill="#b4c4d3" font-size="12">lo que se</text><text x="575" y="260" fill="#b4c4d3" font-size="12">debió pagar</text></g>
-          <g class="node" tabindex="0" role="button" data-k="cruza"><rect class="box" x="678" y="170" width="96" height="130" rx="10" fill="#13304d" stroke="#244566"/><text x="692" y="196" fill="#3fbf9a" font-size="12" font-family="Fira Mono,monospace">04</text><text class="dg-text" x="692" y="222" fill="#f4f6f8" font-size="15" font-weight="600">Cruza</text><text x="692" y="244" fill="#b4c4d3" font-size="12">y ordena</text><text x="692" y="260" fill="#b4c4d3" font-size="12">por monto</text></g>
-          <text class="dg-text" x="340" y="96" fill="#f4f6f8" font-size="20" font-weight="700">TRAZA <tspan fill="#3fbf9a">CO₂</tspan></text>
-          <text x="340" y="120" fill="#b4c4d3" font-size="13">Cuatro motores en secuencia, cada mes</text>
-          <text x="340" y="380" fill="#b4c4d3" font-size="12" font-family="Fira Mono,monospace">ciclo de 8 días · registro de cada operación</text>
+          <g class="nd" data-n="0"><rect x="14" y="30" width="112" height="44" rx="10"/><text x="70" y="57" text-anchor="middle" font-size="13">Facturas</text></g>
+          <g class="nd" data-n="0"><rect x="140" y="30" width="112" height="44" rx="10"/><text x="196" y="57" text-anchor="middle" font-size="13">Pedimentos</text></g>
+          <g class="nd" data-n="0"><rect x="268" y="30" width="112" height="44" rx="10"/><text x="324" y="57" text-anchor="middle" font-size="13">Volumétricos</text></g>
+          <g class="nd" data-n="0"><rect x="394" y="30" width="112" height="44" rx="10"/><text x="450" y="57" text-anchor="middle" font-size="13">Emisiones</text></g>
+          <!-- motores -->
+          <g class="nd" data-n="1"><rect x="140" y="150" width="240" height="56" rx="12"/><text class="k" x="160" y="174">01</text><text x="160" y="194">Valida</text></g>
+          <g class="nd" data-n="2"><rect x="140" y="236" width="240" height="56" rx="12"/><text class="k" x="160" y="260">02</text><text x="160" y="280">Mide el CO₂</text></g>
+          <g class="nd" data-n="3"><rect x="140" y="322" width="240" height="56" rx="12"/><text class="k" x="160" y="346">03</text><text x="160" y="366">Calcula lo que se debía</text></g>
+          <g class="nd" data-n="4"><rect x="140" y="408" width="240" height="56" rx="12"/><text class="k" x="160" y="432">04</text><text x="160" y="452">Cruza y ordena</text></g>
           <!-- salida -->
-          <g class="node" tabindex="0" role="button" data-k="exp"><rect class="box" x="836" y="88" width="248" height="70" rx="10" fill="#13304d" stroke="#244566"/><text class="dg-text" x="854" y="117" fill="#f4f6f8" font-size="15" font-weight="600">Expediente con evidencia</text><text x="854" y="139" fill="#b4c4d3" font-size="12">litros · toneladas · pesos</text></g>
-          <g class="node" tabindex="0" role="button" data-k="aut"><rect class="box" x="836" y="226" width="248" height="74" rx="10" fill="#1f9e7a" stroke="#3fbf9a"/><text class="dg-text" x="854" y="257" fill="#062018" font-size="15" font-weight="700">La autoridad decide</text><text x="854" y="279" fill="#062018" font-size="12">carta invitación o revisión</text></g>
+          <g class="nd" data-n="5"><rect x="140" y="494" width="240" height="56" rx="12"/><text class="k" x="160" y="518">RESULTADO</text><text x="160" y="538">Expediente con evidencia</text></g>
+          <text x="260" y="596" text-anchor="middle" fill="#7d95ad" font-family="Inter,sans-serif" font-size="13">La autoridad revisa y decide</text>
         </svg>
       </div>
-      <p class="dg-hint">Desliza el diagrama hacia los lados para verlo completo.</p>
-      <div class="dg-panel" aria-live="polite">
-        <div><p class="step" id="dgStep">Paso 02 · Motor</p><h3 id="dgTitle">Mide el CO₂</h3></div>
-        <p id="dgText">Convierte cada litro o tonelada de combustible en energía y luego en toneladas de CO₂, con los poderes caloríficos oficiales de CONUEE y los factores del IPCC. Es el mismo método que usa el registro de emisiones de SEMARNAT.</p>
+      <div class="steps">
+        <div class="step on" data-s="0"><p class="k">Fuentes oficiales</p><h3>Todo empieza con datos que ya existen.</h3><p>Facturas electrónicas, pedimentos de importación, controles volumétricos de combustible y reportes del registro de emisiones. Nada se le pide de nuevo al contribuyente.</p><ul><li>SAT</li><li>ANAM</li><li>SEMARNAT</li></ul></div>
+        <div class="step" data-s="1"><p class="k">Motor 01 · Valida</p><h3>Revisa que cada dato cuadre.</h3><p>Comprueba estructura, totales, claves de producto y unidades antes de calcular nada. Lo que no cuadra se marca y no contamina el resultado.</p><ul><li>Estructura</li><li>Totales</li><li>Unidades</li></ul></div>
+        <div class="step" data-s="2"><p class="k">Motor 02 · Mide</p><h3>Convierte combustible en toneladas.</h3><p>Pasa cada litro o tonelada a energía con los poderes caloríficos oficiales de CONUEE y luego a CO₂ con los factores del IPCC.</p><ul><li>CONUEE</li><li>IPCC</li><li>tCO₂</li></ul></div>
+        <div class="step" data-s="3"><p class="k">Motor 03 · Calcula</p><h3>Aplica la cuota que marca la ley.</h3><p>Con las cuotas vigentes calcula lo que se debió pagar por cada combustible y lo compara con lo que realmente se declaró.</p><ul><li>Cuotas vigentes</li><li>Por combustible</li></ul></div>
+        <div class="step" data-s="4"><p class="k">Motor 04 · Cruza</p><h3>Encuentra lo que no coincide.</h3><p>Ocho reglas comparan lo comprado, importado, vendido, declarado y emitido. Cada diferencia se puntúa y los casos se ordenan por monto y persistencia.</p><ul><li>8 reglas</li><li>Puntaje de riesgo</li><li>Ranking</li></ul></div>
+        <div class="step" data-s="5"><p class="k">Resultado</p><h3>Un expediente listo para la autoridad.</h3><p>Litros, toneladas y pesos, con la evidencia de cada fuente. La plataforma señala; una persona de la autoridad revisa y decide. Cada resultado mejora el modelo del mes siguiente.</p><ul><li>Evidencia</li><li>Trazabilidad</li><li>Decide una persona</li></ul></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="para-quien">
-  <div class="wrap">
+<section class="product sec" id="producto" aria-labelledby="prodT">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
     <div class="head rv">
+      <p class="kicker">El producto</p>
+      <h2 class="h2" id="prodT">Del millón de registros <em class="s">a la decisión.</em></h2>
+      <p class="lede">Así se ve TRAZA CO₂ por dentro. La demostración corre el motor real sobre 150 contribuyentes sintéticos.</p>
+      <div class="ctas">
+        <a class="btn pri" href="https://cause-demo.onrender.com" target="_blank" rel="noopener">Abrir la demo en vivo<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+      </div>
+    </div>
+    <div class="frame" id="frame">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">cause-demo.onrender.com</span></div>
+      <div class="dash">
+        <p class="banner">Datos sintéticos de demostración. Ningún nombre, RFC ni cifra corresponde a un contribuyente real.</p>
+        <div class="dk">
+          <div><span>Esquemas detectados</span><b>26 <small>de 28</small></b></div>
+          <div><span>Monto en riesgo</span><b>$1,118.3 <small>mdp</small></b></div>
+          <div><span>Litros en riesgo</span><b>155.6 <small>millones</small></b></div>
+          <div><span>CO₂ en riesgo</span><b>390,656 <small>t</small></b></div>
+        </div>
+        <div class="dg2">
+          <div class="pane">
+            <h4>Litros sin conciliar por regla<span>Millones de litros, corrida de 12 meses</span></h4>
+            <div class="rules">
+              <div class="r hot" style="--n:0"><em>R5</em><div class="b"><i style="--w:100%"></i><s>Facturado contra declarado</s></div><span class="v">90.0</span></div>
+              <div class="r hot" style="--n:1"><em>R6</em><div class="b"><i style="--w:48.3%"></i><s>Clasificación arancelaria</s></div><span class="v">43.5</span></div>
+              <div class="r" style="--n:2"><em>R7</em><div class="b"><i style="--w:36%"></i><s>Permiso de energía</s></div><span class="v">32.4</span></div>
+              <div class="r" style="--n:3"><em>R2</em><div class="b"><i style="--w:12.7%"></i><s>Importado contra recibido</s></div><span class="v">11.4</span></div>
+              <div class="r" style="--n:4"><em>R8</em><div class="b"><i style="--w:10.5%"></i><s>Consumo RENE contra comprado</s></div><span class="v">9.5</span></div>
+              <div class="r" style="--n:5"><em>R4</em><div class="b"><i style="--w:6.7%"></i><s>Vendido contra comprado</s></div><span class="v">6.0</span></div>
+              <div class="r" style="--n:6"><em>R3</em><div class="b"><i style="--w:4.6%"></i><s>Entregado contra facturado</s></div><span class="v">4.2</span></div>
+              <div class="r" style="--n:7"><em>R1</em><div class="b"><i style="--w:2.5%"></i><s>Balance de instalación</s></div><span class="v">2.2</span></div>
+            </div>
+          </div>
+          <div class="pane">
+            <h4>Ranking de riesgo<span>Ordenado por puntaje · los 5 primeros de 36 alertados</span></h4>
+            <table class="rank">
+              <thead><tr><th>Contribuyente</th><th class="hide">Estado</th><th>Reglas</th><th class="n">Monto</th><th class="n">Puntaje</th></tr></thead>
+              <tbody>
+                <tr><td>Importadora Sintética 03</td><td class="hide">Tamaulipas</td><td>R5 R6</td><td class="n">$138.2 M</td><td class="n"><span class="sc">91.7</span></td></tr>
+                <tr><td>Importadora Sintética 01</td><td class="hide">Puebla</td><td>R5 R6</td><td class="n">$108.7 M</td><td class="n"><span class="sc">90.9</span></td></tr>
+                <tr><td>Importadora Sintética 02</td><td class="hide">Nuevo León</td><td>R5 R6</td><td class="n">$83.8 M</td><td class="n"><span class="sc">90.1</span></td></tr>
+                <tr><td>Importadora Sintética 04</td><td class="hide">Baja California</td><td>R5</td><td class="n">$132.5 M</td><td class="n"><span class="sc">83.2</span></td></tr>
+                <tr><td>Importadora Sintética 05</td><td class="hide">Jalisco</td><td>R5</td><td class="n">$108.9 M</td><td class="n"><span class="sc">82.6</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="dnote">La demo en línea puede tardar unos segundos en despertar la primera vez que se abre.</p>
+  </div>
+</section>
+
+<section class="who sec" id="para-quien" aria-labelledby="whoT">
+  <div class="wrap grid">
+    <div class="rv">
       <p class="kicker">Para quién</p>
-      <h2>Una plataforma, tres tipos de autoridad.</h2>
+      <h2 class="h2" id="whoT">Una plataforma, <em class="s">tres autoridades.</em></h2>
+      <div class="tabs" role="tablist" aria-label="Tipos de autoridad">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Administración tributaria federal</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Gobiernos estatales</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Autoridad ambiental</button>
+      </div>
     </div>
-    <div class="tabs" role="tablist" aria-label="Tipos de autoridad">
-      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Administración tributaria federal</button>
-      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Gobiernos estatales</button>
-      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Autoridad ambiental</button>
-    </div>
-    <div class="tabpanel" role="tabpanel" id="p1" aria-labelledby="t1">
-      <div><h3>Cobrar completo el impuesto al carbono.</h3><p>Detecta combustible declarado como materia prima que en realidad se quema, autoconsumo que no pagó y carbón o coque no declarados. Todo con las facultades y la ley que ya existen.</p></div>
-      <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Casos ordenados por lo que realmente se puede cobrar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Evidencia lista para una carta invitación o una revisión</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Se conecta a los sistemas de análisis que ya operan</span></li></ul>
-    </div>
-    <div class="tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-      <div><h3>Verificar los impuestos ecológicos locales.</h3><p>Varios estados ya cobran por tonelada emitida. La plataforma les da una medición independiente por planta, con los datos del registro nacional de emisiones.</p></div>
-      <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Medición por planta y por mes</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Compara lo declarado al estado contra lo reportado a la federación</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Se opera por convenio de colaboración</span></li></ul>
-    </div>
-    <div class="tabpanel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-      <div><h3>Datos de emisiones más confiables.</h3><p>Los reportes de emisiones son autodeclarados. Cruzarlos con lo que cada planta compró y quemó ayuda a detectar errores y a preparar el camino para un mercado de carbono.</p></div>
-      <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Verificación cruzada de reportes de emisiones</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Mismo método de cálculo que el registro oficial</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Base de medición para futuros instrumentos de carbono</span></li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="dark" id="importa">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="kicker">Por qué importa</p>
-      <h2>Un impuesto bien cobrado beneficia a todos.</h2>
-    </div>
-    <div class="cards rv">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0L5 7zM19 7l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg><h3>Competencia justa</h3><p>Las empresas que cumplen dejan de competir en desventaja contra las que no declaran todo.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/><path d="M3 18c3-6 6 6 9 0s6 6 9 0"/></svg><h3>Menos emisiones</h3><p>Cuando el carbono cuesta lo que marca la ley, conviene usar combustibles y procesos más limpios.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><h3>Más recursos públicos</h3><p>Lo recuperado regresa al presupuesto sin crear impuestos nuevos ni subir tasas.</p></div>
+    <div class="rv" style="--d:.15s">
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <p class="big">Federal</p>
+        <h3>Cobrar completo el impuesto al carbono.</h3>
+        <p>Detecta combustible declarado como materia prima que en realidad se quema, autoconsumo que no pagó y carbón o coque no declarados. Todo con las facultades y la ley que ya existen.</p>
+        <ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.3 10.2l2.5 2.5 4.9-5.1"/></svg><span>Casos ordenados por lo que realmente se puede cobrar</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.3 10.2l2.5 2.5 4.9-5.1"/></svg><span>Evidencia lista para una carta invitación o una revisión</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.3 10.2l2.5 2.5 4.9-5.1"/></svg><span>Se conecta a los sistemas de análisis que ya operan</span></li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <p class="big">Estatal</p>
+        <h3>Verificar los impuestos ecológicos locales.</h3>
+        <p>Varios estados ya cobran por tonelada emitida. La plataforma les da una medición independiente por planta, con los datos del registro nacional de emisiones.</p>
+        <ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.3 10.2l2.5 2.5 4.9-5.1"/></svg><span>Medición por planta y por mes</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.3 10.2l2.5 2.5 4.9-5.1"/></svg><span>Compara lo declarado al estado contra lo reportado a la federación</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.3 10.2l2.5 2.5 4.9-5.1"/></svg><span>Se opera por convenio de colaboración</span></li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <p class="big">Ambiental</p>
+        <h3>Datos de emisiones más confiables.</h3>
+        <p>Los reportes de emisiones son autodeclarados. Cruzarlos con lo que cada planta compró y quemó ayuda a detectar errores y prepara el camino para un mercado de carbono.</p>
+        <ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.3 10.2l2.5 2.5 4.9-5.1"/></svg><span>Verificación cruzada de reportes de emisiones</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.3 10.2l2.5 2.5 4.9-5.1"/></svg><span>Mismo método de cálculo que el registro oficial</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.3 10.2l2.5 2.5 4.9-5.1"/></svg><span>Base de medición para futuros instrumentos de carbono</span></li></ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="ruta">
+<section class="why paper sec" aria-labelledby="whyT">
   <div class="wrap">
     <div class="head rv">
-      <p class="kicker">Implementación</p>
-      <h2>De un piloto a todo el país en tres años.</h2>
-      <p class="lede">Cada etapa se mide antes de pasar a la siguiente.</p>
+      <div><p class="kicker">Por qué importa</p><h2 class="h2" id="whyT">Un impuesto bien cobrado beneficia a todos.</h2></div>
+      <p class="lede">No se trata de cobrar más a quien cumple, sino de que todos paguen lo que ya marca la ley.</p>
     </div>
-    <div class="road pre" id="road">
-      <span class="prog" aria-hidden="true"></span>
+    <div class="cards">
+      <article class="card rv"><span class="no">i.</span><h3>Competencia justa</h3><p>Las empresas que cumplen dejan de competir en desventaja contra las que no declaran todo.</p></article>
+      <article class="card rv" style="--d:.1s"><span class="no">ii.</span><h3>Menos emisiones</h3><p>Cuando el carbono cuesta lo que marca la ley, conviene usar combustibles y procesos más limpios.</p></article>
+      <article class="card rv" style="--d:.2s"><span class="no">iii.</span><h3>Más recursos públicos</h3><p>Lo recuperado regresa al presupuesto sin crear impuestos nuevos ni subir tasas.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="road sec" id="ruta" aria-labelledby="roadT">
+  <div class="wrap">
+    <div class="rv"><p class="kicker">Implementación</p><h2 class="h2" id="roadT">De un piloto a todo el país <em class="s" style="color:var(--paper-green)">en tres años.</em></h2></div>
+    <div class="tl rv" id="tl">
+      <span class="rail" aria-hidden="true"><i></i></span>
       <div><span class="when">2027</span><b>Piloto</b><p>80 contribuyentes de seis industrias.</p></div>
       <div><span class="when">Diciembre 2027</span><b>Evaluación</b><p>Decisión de escalar con resultados medidos.</p></div>
       <div><span class="when">2028</span><b>3,000</b><p>contribuyentes, grandes consumidores industriales.</p></div>
@@ -413,158 +660,281 @@ footer p{max-width:70ch}
   </div>
 </section>
 
-<section class="dark" id="video">
-  <div class="wrap vid">
-    <div class="head" style="margin-bottom:0">
+<section class="video sec" id="video" aria-labelledby="vidT">
+  <div class="wrap grid">
+    <div class="rv">
       <p class="kicker">En cuatro minutos</p>
-      <h2>Mira cómo funciona.</h2>
+      <h2 class="h2" id="vidT">Mira cómo <em class="s">funciona.</em></h2>
       <p class="lede">El problema, la solución y lo que cambia para el país, paso a paso.</p>
     </div>
-    <video controls preload="metadata" poster="assets/poster.jpg" playsinline aria-label="Video de Cauce y TRAZA CO₂, 4 minutos 37 segundos">
-      <source src="assets/video_corporativo.mp4" type="video/mp4">
-      Tu navegador no reproduce video MP4.
-    </video>
+    <div class="vbox rv" style="--d:.15s">
+      <video controls preload="metadata" poster="assets/poster.jpg" playsinline aria-label="Video de Cauce y TRAZA CO₂, 4 minutos 37 segundos">
+        <source src="assets/video_corporativo.mp4" type="video/mp4">
+        Tu navegador no reproduce video MP4.
+      </video>
+    </div>
   </div>
 </section>
 
-<section id="confianza">
-  <div class="wrap trust-grid">
-    <div class="head rv" style="margin-bottom:0">
+<section class="trust sec" id="confianza" aria-labelledby="trT">
+  <div class="wrap grid">
+    <div class="rv">
       <p class="kicker">Confianza</p>
-      <h2>La información de los contribuyentes nunca sale de la autoridad.</h2>
+      <h2 class="h2" id="trT">La información nunca sale <em class="s">de la autoridad.</em></h2>
       <p class="lede">La plataforma se instala dentro de la infraestructura de la autoridad. Cauce aporta la tecnología y el soporte; la información la opera solo personal autorizado.</p>
-      <div>
-        <div class="sources"><span>SAT</span><span>ANAM</span><span>SEMARNAT</span><span>CONUEE</span><span>IPCC</span></div>
-        <p class="note" style="margin-top:10px">Fuentes de datos y normas que usa la plataforma. Su mención no implica convenio ni respaldo.</p>
-      </div>
+      <div class="src"><span>SAT</span><span>ANAM</span><span>SEMARNAT</span><span>CONUEE</span><span>IPCC</span></div>
+      <p>Fuentes de datos y normas que usa la plataforma. Su mención no implica convenio ni respaldo.</p>
     </div>
-    <div class="layers rv">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg><p><b>Instalada en casa de la autoridad</b><span>Sin nube externa ni copias fuera de su centro de datos.</span></p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p><b>Secreto fiscal</b><span>Diseñada para cumplir el artículo 69 del Código Fiscal.</span></p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><p><b>Decide una persona</b><span>La plataforma señala; la autoridad revisa y resuelve.</span></p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><p><b>Todo queda registrado</b><span>Cada consulta y cada cálculo se puede rastrear.</span></p></div>
+    <div class="layers">
+      <div class="layer rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></span><p><b>Instalada en casa de la autoridad</b><span>Sin nube externa ni copias fuera de su centro de datos.</span></p></div>
+      <div class="layer rv" style="--d:.08s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><p><b>Secreto fiscal</b><span>Diseñada para cumplir el artículo 69 del Código Fiscal.</span></p></div>
+      <div class="layer rv" style="--d:.16s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><p><b>Decide una persona</b><span>La plataforma señala; la autoridad revisa y resuelve.</span></p></div>
+      <div class="layer rv" style="--d:.24s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><p><b>Todo queda registrado</b><span>Cada consulta y cada cálculo se puede rastrear.</span></p></div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="preguntas">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="kicker">Preguntas frecuentes</p>
-      <h2>Lo que más nos preguntan.</h2>
-    </div>
-    <div class="faq">
-      <details><summary>¿Es un impuesto nuevo?</summary><p>No. El impuesto al carbono existe en México desde 2014. Cauce ayuda a cobrar completo el que ya marca la ley, con las cuotas oficiales vigentes.</p></details>
-      <details><summary>¿La plataforma multa a las empresas?</summary><p>No. La plataforma señala diferencias y entrega la evidencia. La autoridad decide si envía una carta invitación o abre una revisión, y la empresa siempre puede aclarar.</p></details>
-      <details><summary>¿Cauce ve los datos de los contribuyentes?</summary><p>No. La plataforma se instala dentro de la autoridad y solo la opera su personal autorizado. Cauce da la tecnología y el soporte técnico.</p></details>
-      <details><summary>¿De dónde salen los $810 millones?</summary><p>Es el escenario alto de nuestra proyección: lo que se recuperaría cada año si se cobra completo lo que ya marca la ley, calculado con las cuotas oficiales de 2026. El escenario base es de 457 millones. La cifra se confirma en el piloto.</p></details>
+<section class="faq sec" id="preguntas" aria-labelledby="faqT">
+  <div class="wrap grid">
+    <div class="rv"><p class="kicker">Preguntas frecuentes</p><h2 class="h2" id="faqT">Lo que más <em class="s">nos preguntan.</em></h2></div>
+    <div class="qa rv" style="--d:.1s">
+      <details><summary>¿Es un impuesto nuevo?<i aria-hidden="true"></i></summary><p>No. El impuesto al carbono existe en México desde 2014. Cauce ayuda a cobrar completo el que ya marca la ley, con las cuotas oficiales vigentes.</p></details>
+      <details><summary>¿La plataforma multa a las empresas?<i aria-hidden="true"></i></summary><p>No. La plataforma señala diferencias y entrega la evidencia. La autoridad decide si envía una carta invitación o abre una revisión, y la empresa siempre puede aclarar.</p></details>
+      <details><summary>¿Cauce ve los datos de los contribuyentes?<i aria-hidden="true"></i></summary><p>No. La plataforma se instala dentro de la autoridad y solo la opera su personal autorizado. Cauce da la tecnología y el soporte técnico.</p></details>
+      <details><summary>¿De dónde salen los $810 millones?<i aria-hidden="true"></i></summary><p>Es el escenario alto de nuestra proyección: lo que se recuperaría cada año si se cobra completo lo que ya marca la ley, calculado con las cuotas oficiales de 2026. El escenario base es de 457 millones. La cifra se confirma en el piloto.</p></details>
+      <details><summary>¿Los datos de la demo son reales?<i aria-hidden="true"></i></summary><p>No. La demostración usa 150 contribuyentes sintéticos generados por computadora. Ningún nombre, RFC ni cifra corresponde a una persona o empresa real.</p></details>
     </div>
   </div>
 </section>
 
-<section class="dark" id="contacto">
-  <div class="wrap c-grid">
-    <div>
+<section class="contact sec" id="contacto" aria-labelledby="cT">
+  <div class="wrap grid">
+    <div class="rv">
       <p class="kicker">Contacto</p>
-      <h2 style="margin-top:14px">Hablemos de tu proyecto.</h2>
-      <p class="lede" style="margin-top:16px">Si trabajas en una administración tributaria o ambiental, te mostramos la plataforma con datos de ejemplo en 30 minutos.</p>
+      <h2 id="cT">Hablemos de <em class="s">tu proyecto.</em></h2>
+      <p class="lede">Si trabajas en una administración tributaria o ambiental, te mostramos la plataforma con datos de ejemplo en 30 minutos.</p>
       <p class="mail">[correo de contacto]</p>
     </div>
-    <form id="cform" novalidate>
-      <label for="f-nombre"><span>Nombre</span><input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><span class="err" id="e-nombre"></span></label>
-      <label for="f-org"><span>Institución</span><input id="f-org" name="institucion" autocomplete="organization"></label>
-      <label for="f-correo"><span>Correo</span><input id="f-correo" name="correo" type="email" autocomplete="email" required aria-describedby="e-correo"><span class="err" id="e-correo"></span></label>
-      <label for="f-msg"><span>Mensaje</span><textarea id="f-msg" name="mensaje"></textarea></label>
-      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-        <button class="btn pri" type="submit">Solicitar demostración</button>
-        <p class="form-msg" id="form-msg" role="status"></p>
-      </div>
+    <form id="cform" class="rv" style="--d:.1s" novalidate>
+      <label for="f-nombre">Nombre<input id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><span class="err" id="e-nombre"></span></label>
+      <label for="f-inst">Institución<input id="f-inst" name="institucion" autocomplete="organization"></label>
+      <label for="f-correo">Correo<input id="f-correo" name="correo" type="email" autocomplete="email" required aria-describedby="e-correo"><span class="err" id="e-correo"></span></label>
+      <label for="f-msg">Mensaje<textarea id="f-msg" name="mensaje"></textarea></label>
+      <button class="btn pri" type="submit">Solicitar demostración<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <p class="form-msg" id="fmsg" role="status"></p>
     </form>
   </div>
 </section>
+
 </main>
 
 <footer>
   <div class="wrap">
-    <svg viewBox="0 0 1320 340" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M30 70 C130 70 150 170 250 170" stroke="#8fb1cf" stroke-width="22"/><path d="M30 270 C130 270 150 170 250 170" stroke="#5f86ab" stroke-width="22"/><path d="M30 170 L250 170" stroke="#f4f6f8" stroke-width="22"/><path d="M250 170 L320 170" stroke="#3fbf9a" stroke-width="34"/></g><circle cx="320" cy="170" r="30" fill="#3fbf9a"/><text x="390" y="200" font-family="Fira Sans,Helvetica,Arial,sans-serif" font-size="128" font-weight="800" letter-spacing="10" fill="#f4f6f8">CAUCE</text><text x="394" y="262" font-family="Helvetica,Arial,sans-serif" font-size="38" letter-spacing="6" fill="#a9bccd">INTELIGENCIA TRIBUTARIA</text></svg>
-    <p>© 2026 Cauce Inteligencia Tributaria, S.A.P.I. de C.V. TRAZA CO₂ es una marca de Cauce.</p>
+    <div class="frow">
+      <a class="logo" href="#main" aria-label="Cauce, volver al inicio"><svg viewBox="0 0 1320 340" role="img" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M30 70 C130 70 150 170 250 170" stroke="#8fb1cf" stroke-width="22"/><path d="M30 270 C130 270 150 170 250 170" stroke="#5f86ab" stroke-width="22"/><path d="M30 170 L250 170" stroke="#f4f6f8" stroke-width="22"/><path d="M250 170 L320 170" stroke="#3fbf9a" stroke-width="34"/></g><circle cx="320" cy="170" r="30" fill="#3fbf9a"/><text x="390" y="200" font-family="Inter Tight,Helvetica,Arial,sans-serif" font-size="128" font-weight="700" letter-spacing="6" fill="#f4f6f8">CAUCE</text><text x="394" y="262" font-family="JetBrains Mono,monospace" font-size="34" letter-spacing="6" fill="#a9bccd">INTELIGENCIA TRIBUTARIA</text></svg></a>
+      <nav aria-label="Pie de página"><a href="#historia">Cómo funciona</a><a href="#plataforma">Plataforma</a><a href="#producto">Producto</a><a href="#confianza">Confianza</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+    </div>
+    <p class="legal">© 2026 Cauce Inteligencia Tributaria, S.A.P.I. de C.V. TRAZA CO₂ es una marca de Cauce. Las instituciones mencionadas son fuentes de datos y normas; su mención no implica convenio ni respaldo.</p>
   </div>
+  <p class="fbig" aria-hidden="true">CAUCE</p>
 </footer>
 
 <script>
-document.documentElement.classList.add('js');
 (function(){
-  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* formulario */
-  var f=document.getElementById('cform'),m=document.getElementById('form-msg');
-  var msgs={'f-nombre':'Escribe tu nombre.','f-correo':'Escribe un correo válido, por ejemplo nombre@institucion.gob.mx.'};
-  function check(i){var v=i.value.trim(),ok=v&&(i.type!=='email'||/^\S+@\S+\.\S+$/.test(v));var e=document.getElementById(i.getAttribute('aria-describedby'));i.setAttribute('aria-invalid',ok?'false':'true');e.textContent=ok?'':msgs[i.id];return ok;}
-  [].forEach.call(f.querySelectorAll('[required]'),function(i){i.addEventListener('blur',function(){if(i.value)check(i)})});
-  f.addEventListener('submit',function(e){e.preventDefault();var bad=[].filter.call(f.querySelectorAll('[required]'),function(i){return !check(i)});if(bad.length){m.textContent='Revisa los campos marcados.';bad[0].focus();return;}m.textContent='Borrador: este formulario todavía no envía mensajes. Escríbenos al correo de contacto.';});
-  /* menú móvil */
-  var menu=document.getElementById('menu');
-  [].forEach.call(menu.querySelectorAll('a'),function(a){a.addEventListener('click',function(){menu.open=false})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
-  /* pestañas */
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus();}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i+tabs.length-1)%tabs.length])})});
-  /* diagrama */
-  var D={
-    cfdi:['Fuente · SAT','Facturas electrónicas','Cada compra y venta de combustible queda en una factura. Dicen cuánto entró y cuánto salió de cada empresa.'],
-    ped:['Fuente · ANAM','Pedimentos de aduana','Registran el volumen exacto de cada importación de combustible al país.'],
-    vol:['Fuente · SAT','Controles volumétricos','Medidores en cada instalación que registran recepción, entrega e inventario.'],
-    amb:['Fuente · SEMARNAT','Reportes ambientales','Cada planta reporta cuánto combustible quemó y cuánto CO₂ emitió. Es un dato independiente de su declaración fiscal.'],
-    val:['Paso 01 · Motor','Valida los datos','Revisa que cada archivo esté completo y que sus totales cuadren antes de usarlo. Une cada registro con su empresa y su planta.'],
-    co2:['Paso 02 · Motor','Mide el CO₂','Convierte cada litro o tonelada de combustible en energía y luego en toneladas de CO₂, con los poderes caloríficos oficiales de CONUEE y los factores del IPCC. Es el mismo método que usa el registro de emisiones de SEMARNAT.'],
-    calc:['Paso 03 · Motor','Calcula lo que se debió pagar','Aplica las cuotas oficiales del impuesto al carbono a cada combustible y lo compara con lo que la empresa declaró.'],
-    cruza:['Paso 04 · Motor','Cruza y ordena','Compara lo que entró, lo que salió y lo que se quemó. Si no cuadra, abre un caso y lo ordena por el monto que realmente se puede cobrar.'],
-    exp:['Resultado','Expediente con evidencia','Cada caso trae la diferencia en litros, toneladas y pesos, y el archivo de origen de cada cifra.'],
-    aut:['Resultado','La autoridad decide','Un auditor revisa el expediente y decide si envía una carta invitación o abre una revisión. Lo que resulta regresa al sistema para mejorar el siguiente mes.']
-  };
-  var nodes=[].slice.call(document.querySelectorAll('#dg .node'));
-  var st=document.getElementById('dgStep'),ti=document.getElementById('dgTitle'),tx=document.getElementById('dgText');
-  function pick(n){nodes.forEach(function(x){x.classList.toggle('on',x===n);x.setAttribute('aria-pressed',x===n)});var d=D[n.dataset.k];st.textContent=d[0];ti.textContent=d[1];tx.textContent=d[2];}
-  nodes.forEach(function(n){var d=D[n.dataset.k];n.setAttribute('aria-label',d[1]);n.addEventListener('click',function(){pick(n)});n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(n)}})});
-  pick(document.querySelector('#dg .node[data-k=co2]'));
-  /* contadores y apariciones */
-  function fmt(v,el){return Math.round(v).toLocaleString('en-US')+(el.dataset.suffix||'')}
-  function count(el){if(still||el.dataset.done)return;el.dataset.done=1;var to=+el.dataset.count,t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1200),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e,el);if(p<1)requestAnimationFrame(step);else el.textContent=fmt(to,el)}requestAnimationFrame(step)}
-  if('IntersectionObserver' in window&&!still){
-    var rv=[].slice.call(document.querySelectorAll('.rv'));
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.remove('pre');[].forEach.call(el.querySelectorAll('[data-count]'),count);if(el.matches('[data-count]'))count(el);io.unobserve(el)}})},{threshold:.15});
-    rv.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre')}io.observe(el)});
-    ['meter','road'].forEach(function(id){var el=document.getElementById(id);if(el.getBoundingClientRect().top<innerHeight)el.classList.remove('pre');io.observe(el)});
-    [].forEach.call(document.querySelectorAll('.kpis [data-count]'),function(el){io.observe(el)});
-  } else {document.getElementById('meter').classList.remove('pre');document.getElementById('road').classList.remove('pre');}
-})();
-(function(){
-  var cv=document.getElementById('flowcv'); if(!cv) return;
-  var ctx=cv.getContext('2d'), W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
-  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // trayectorias en coordenadas 0..1 (x sobre ancho, y sobre alto)
-  var P=[
-    {c:'#8fb1cf',p:[[.02,.18],[.30,.18],[.36,.50],[.62,.50]]},
-    {c:'#f4f6f8',p:[[.02,.52],[.25,.52],[.40,.50],[.62,.50]]},
-    {c:'#6f97bd',p:[[.02,.84],[.30,.84],[.36,.50],[.62,.50]]}
-  ], node=[.70,.50];
-  function bz(q,t){var u=1-t;return[u*u*u*q[0][0]+3*u*u*t*q[1][0]+3*u*t*t*q[2][0]+t*t*t*q[3][0],u*u*u*q[0][1]+3*u*u*t*q[1][1]+3*u*t*t*q[2][1]+t*t*t*q[3][1]]}
-  var parts=[];for(var i=0;i<150;i++)parts.push({k:i%3,t:Math.random(),v:.0018+Math.random()*.0026,o:(Math.random()-.5)*.018});
-  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-  function frame(ts){
-    ctx.clearRect(0,0,W,H);
-    P.forEach(function(s){ctx.beginPath();var a=s.p;ctx.moveTo(a[0][0]*W,a[0][1]*H);ctx.bezierCurveTo(a[1][0]*W,a[1][1]*H,a[2][0]*W,a[2][1]*H,a[3][0]*W,a[3][1]*H);ctx.strokeStyle='rgba(143,177,207,.16)';ctx.lineWidth=Math.max(10,H*.045);ctx.lineCap='round';ctx.stroke();});
-    ctx.beginPath();ctx.moveTo(.62*W,.5*H);ctx.lineTo(node[0]*W,.5*H);ctx.strokeStyle='#3fbf9a';ctx.lineWidth=Math.max(12,H*.06);ctx.stroke();
-    parts.forEach(function(q){var s=P[q.k];var pt=bz(s.p,q.t);var y=pt[1]+q.o*(1-q.t);ctx.globalAlpha=.35+.65*q.t;ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(pt[0]*W,y*H,1.6+q.t*1.2,0,6.283);ctx.fill();if(!still){q.t+=q.v;if(q.t>1){q.t=0;q.v=.0018+Math.random()*.0026}}});
-    ctx.globalAlpha=1;
-    var pulse=still?0:(Math.sin((ts||0)/520)+1)/2, R=Math.max(14,H*.06);
-    ctx.beginPath();ctx.arc(node[0]*W,node[1]*H,R*(1.5+pulse*.5),0,6.283);ctx.strokeStyle='rgba(63,191,154,'+(.45-pulse*.3)+')';ctx.lineWidth=2;ctx.stroke();
-    ctx.beginPath();ctx.arc(node[0]*W,node[1]*H,R,0,6.283);ctx.fillStyle='#3fbf9a';ctx.fill();
-    if(!still&&!document.hidden) requestAnimationFrame(frame);
+  var root=document.documentElement; root.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Título palabra por palabra */
+  var h=document.querySelector('.split');
+  if(h){
+    var i=0;
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(t){
+            if(!t) return;
+            if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(' '));return;}
+            var w=document.createElement('span');w.className='w';
+            var s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',i++);
+            w.appendChild(s);frag.appendChild(w);
+          });
+          node.replaceChild(frag,n);
+        } else if(n.nodeType===1){walk(n);}
+      });
+    })(h);
+    h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
   }
-  size(); frame(0); if(!still) requestAnimationFrame(frame);
-  window.addEventListener('resize',function(){size();if(still)frame(0)});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!still)requestAnimationFrame(frame)});
+
+  /* Menú móvil */
+  var menu=document.getElementById('menu');
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')menu.open=false;});
+
+  /* Revelado */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('.rv,.meter,.frame,.tl').forEach(function(el){io.observe(el);});
+
+  /* Contadores */
+  function fmt(n){return Math.round(n).toLocaleString('en-US');}
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    var el=e.target,to=+el.dataset.count,suf=el.dataset.suffix||'';
+    if(reduce){el.textContent=fmt(to)+suf;return;}
+    var t0=performance.now(),d=1800;
+    (function tick(t){var p=Math.min(1,(t-t0)/d),k=1-Math.pow(1-p,4);el.textContent=fmt(to*k)+suf;if(p<1)requestAnimationFrame(tick);})(t0);
+  });},{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+
+  /* Pasos de la plataforma */
+  var steps=document.querySelectorAll('.step'),nodes=document.querySelectorAll('.viz .nd'),flows=document.querySelectorAll('.viz .fl');
+  function setStep(s){
+    steps.forEach(function(st){st.classList.toggle('on',+st.dataset.s===s);});
+    nodes.forEach(function(n){var k=+n.dataset.n;n.classList.toggle('on',k===s);n.classList.toggle('done',k<s);});
+    flows.forEach(function(f){f.classList.toggle('on',+f.dataset.s<s);});
+  }
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setStep(+e.target.dataset.s);});},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(st){sio.observe(st);});
+  setStep(0);
+
+  /* Pestañas */
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t,focus){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;if(on){p.classList.remove('show');void p.offsetWidth;p.classList.add('show');}});
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t);});
+    t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowDown'||k==='ArrowRight')j=(i+1)%tabs.length;else if(k==='ArrowUp'||k==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(k==='Home')j=0;else if(k==='End')j=tabs.length-1;if(j!==null){e.preventDefault();sel(tabs[j],true);}});
+  });
+
+  /* Brillo que sigue al cursor en tarjetas */
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
+
+  /* Formulario (borrador) */
+  var f=document.getElementById('cform');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true;
+    var n=f.nombre,c=f.correo;
+    document.getElementById('e-nombre').textContent=n.value.trim()?'':'Escribe tu nombre.';
+    if(!n.value.trim())ok=false;
+    var good=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value.trim());
+    document.getElementById('e-correo').textContent=good?'':'Escribe un correo válido, por ejemplo nombre@institucion.gob.mx.';
+    if(!good)ok=false;
+    n.setAttribute('aria-invalid',!n.value.trim());c.setAttribute('aria-invalid',!good);
+    document.getElementById('fmsg').textContent=ok?'Borrador: este formulario todavía no envía mensajes. Escríbenos al correo de contacto.':'';
+    if(!ok)(n.value.trim()?c:n).focus();
+  });
+
+  /* Scroll: barra, encabezado, historia */
+  var bar=document.getElementById('bar'),hdr=document.getElementById('top');
+  var story=document.getElementById('historia'),chaps=story.querySelectorAll('.chap'),dots=story.querySelectorAll('.dots span');
+  var state={m:0,mT:0,op:1,cur:0};
+  function onScroll(){
+    var y=window.scrollY,H=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(H>0?y/H:0)+')';
+    hdr.classList.toggle('solid',y>40);
+    var r=story.getBoundingClientRect(),len=r.height-innerHeight;
+    var p=Math.min(1,Math.max(0,-r.top/len));
+    var x=p*4,seg=Math.min(3,Math.floor(x)),fr=x-seg;
+    var c=Math.min(3,Math.floor(x+0.15));
+    if(c!==state.cur){state.cur=c;chaps.forEach(function(ch,i){ch.classList.toggle('on',i===c);});dots.forEach(function(d,i){d.classList.toggle('on',i===c);});}
+    var ss=function(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);};
+    state.mT=seg>=3?3:seg+ss(.55,1,fr);
+    // opacidad del lienzo: se apaga al terminar la historia
+    var out=r.bottom/innerHeight;
+    state.op=Math.max(0,Math.min(1,(out-0.15)/0.6));
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  /* ---------- Campo de partículas WebGL ---------- */
+  var cv=document.getElementById('gl');
+  var gl=null;
+  try{gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:false,powerPreference:'high-performance'});}catch(e){}
+  if(!gl){root.classList.add('nogl');return;}
+  root.classList.add('hasgl');
+  var mobile=innerWidth<760;
+  var N=mobile?5200:11000;
+  function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+  var R=rnd(20261129);
+  function gauss(){return (R()+R()+R()+R()-2)/2;}
+  var A0=new Float32Array(N*3),A1=new Float32Array(N*3),A2=new Float32Array(N*3),A3=new Float32Array(N*3),AR=new Float32Array(N);
+  // S0: siete cúmulos dispersos + polvo
+  var cl=[[-1.1,.55,.2],[-.3,.85,-.5],[.65,.6,.3],[1.15,-.1,-.3],[.5,-.7,.4],[-.5,-.6,-.2],[-1.3,-.35,.5]];
+  // S1: tres corrientes que se unen en un nodo
+  function bez(p0,p1,p2,p3,t){var u=1-t;return [u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]];}
+  var node=[.35,0];
+  var streams=[[[-1.8,.85],[-.9,.85],[-.5,0],node],[[-1.8,0],[-1.1,0],[-.6,0],node],[[-1.8,-.85],[-.9,-.85],[-.5,0],node]];
+  // S3: barras
+  var bars=[.35,.5,.42,.62,.55,.78,.7,.95,.88,1.12,1.05,1.3];
+  for(var k=0;k<N;k++){
+    var r1=R();AR[k]=r1;
+    var o=k*3,v;
+    // S0
+    if(R()<.72){var c=cl[k%7];A0[o]=c[0]+gauss()*.32;A0[o+1]=c[1]+gauss()*.26;A0[o+2]=c[2]+gauss()*.3;}
+    else{A0[o]=(R()-.5)*3.6;A0[o+1]=(R()-.5)*2.2;A0[o+2]=(R()-.5)*1.6;}
+    // S1
+    var q=R();
+    if(q<.14){var th=R()*6.283,ph=Math.acos(2*R()-1),rr=.09*Math.cbrt(R());A1[o]=node[0]+rr*Math.sin(ph)*Math.cos(th);A1[o+1]=node[1]+rr*Math.sin(ph)*Math.sin(th);A1[o+2]=rr*Math.cos(ph);}
+    else if(q<.22){var tt=R();A1[o]=node[0]+tt*.55;A1[o+1]=gauss()*.025;A1[o+2]=gauss()*.025;}
+    else{var st=streams[k%3],t=Math.pow(R(),.85),p=bez(st[0],st[1],st[2],st[3],t),w=.07*(1-t*.75);A1[o]=p[0]+gauss()*w;A1[o+1]=p[1]+gauss()*w;A1[o+2]=gauss()*w;}
+    // S2: esfera
+    var th2=R()*6.283,u2=2*R()-1,s2=Math.sqrt(1-u2*u2),rad=R()<.62?.82+gauss()*.015:.82*Math.cbrt(R());
+    A2[o]=rad*s2*Math.cos(th2);A2[o+1]=rad*u2;A2[o+2]=rad*s2*Math.sin(th2);
+    // S3: barras sobre una base
+    if(R()<.12){A3[o]=-.95+R()*1.9;A3[o+1]=-.78;A3[o+2]=(R()-.5)*.5;}
+    else{var b=k%12,hgt=bars[b];A3[o]=-.88+b*.16+(R()-.5)*.1;A3[o+1]=-.78+R()*hgt;A3[o+2]=(R()-.5)*.12;}
+  }
+  var vs='attribute vec3 a0,a1,a2,a3;attribute float ar;uniform float uM,uT,uS,uRot,uAsp,uOff,uOffY,uScale;uniform vec2 uMs;varying float vG,vA;'+
+  'float st(float m,float k,float r){return smoothstep(0.,1.,clamp((m-k)*1.7-r*.7,0.,1.));}'+
+  'void main(){float f1=st(uM,0.,ar),f2=st(uM,1.,ar),f3=st(uM,2.,ar);'+
+  'vec3 p=mix(mix(mix(a0,a1,f1),a2,f2),a3,f3);'+
+  'float still=f1*(1.-f2)+f3;'+
+  'p+=(1.-still*.8)*.035*vec3(sin(uT*.6+ar*41.),cos(uT*.5+ar*29.),sin(uT*.4+ar*17.));'+
+  'float a=(uT*.07+uRot)*(1.-still)+uMs.x*.35;float ca=cos(a),sa=sin(a);'+
+  'p=vec3(p.x*ca+p.z*sa,p.y,-p.x*sa+p.z*ca);'+
+  'float b=uMs.y*.2;float cb=cos(b),sb=sin(b);p=vec3(p.x,p.y*cb-p.z*sb,p.y*sb+p.z*cb);'+
+  'float z=p.z+3.2;vec2 sp=p.xy*uScale/z;sp.x+=uOff;sp.x/=uAsp;sp.y+=uOffY;'+
+  'gl_Position=vec4(sp,0.,1.);gl_PointSize=uS*(.6+ar*1.1)*(3.2/z);'+
+  'vG=clamp(f2*.85+f3+(ar>.93?1.:0.)+f1*.25,0.,1.);vA=.72+.28*(1.-ar);}';
+  var fs='precision mediump float;varying float vG,vA;uniform float uOp;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);if(r>.5)discard;float a=smoothstep(.5,.0,r);a*=a;'+
+  'vec3 c=mix(vec3(.56,.69,.81),vec3(.25,.85,.65),vG);gl_FragColor=vec4(c*a*vA*uOp,a*vA*uOp);}';
+  function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x;}
+  var pr;
+  try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw gl.getProgramInfoLog(pr);}
+  catch(e){root.classList.remove('hasgl');root.classList.add('nogl');return;}
+  gl.useProgram(pr);
+  function buf(name,arr,size){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);var l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);}
+  buf('a0',A0,3);buf('a1',A1,3);buf('a2',A2,3);buf('a3',A3,3);buf('ar',AR,1);
+  var U={};['uM','uT','uS','uRot','uAsp','uOff','uOffY','uScale','uMs','uOp'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+  var dpr=1,W=0,Hh=0;
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr;gl.viewport(0,0,cv.width,cv.height);mobile=W<760;}
+  size();addEventListener('resize',size);
+  var ms=[0,0],msT=[0,0];
+  addEventListener('pointermove',function(e){msT[0]=(e.clientX/innerWidth-.5);msT[1]=(e.clientY/innerHeight-.5);},{passive:true});
+  var t0=performance.now(),last=t0;
+  function frame(now){
+    var dt=Math.min(.05,(now-last)/1000);last=now;
+    var t=reduce?0:(now-t0)/1000;
+    state.m+=(state.mT-state.m)*(reduce?1:Math.min(1,dt*4.5));
+    ms[0]+=(msT[0]-ms[0])*dt*2.5;ms[1]+=(msT[1]-ms[1])*dt*2.5;
+    var op=state.op*(mobile?.9:1);
+    cv.style.opacity=op;
+    if(op>0.002){
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      var asp=W/Hh;
+      gl.uniform1f(U.uM,state.m);gl.uniform1f(U.uT,t);gl.uniform1f(U.uRot,0);
+      gl.uniform1f(U.uAsp,asp);
+      gl.uniform1f(U.uOff,mobile?0:Math.min(1.1,asp*.36));
+      gl.uniform1f(U.uScale,mobile?Math.min(2.2,asp*3.3):2.3);gl.uniform1f(U.uOffY,mobile?.36:0);
+      gl.uniform1f(U.uS,(mobile?2.9:3.3)*dpr);
+      gl.uniform2f(U.uMs,reduce?0:ms[0],reduce?0:ms[1]);
+      gl.uniform1f(U.uOp,1);
+      gl.drawArrays(gl.POINTS,0,N);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 
